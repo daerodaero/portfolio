@@ -5,1223 +5,1091 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daero & Nana | 旅行创作者作品集</title>
   <meta name="description" content="Daero & Nana 旅行创作者作品集。分享真实夫妻旅行体验、实用攻略与品牌合作成果。">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
   <style>
-    html[lang="zh-Hans"] body,
-    html[lang="zh-Hans"] .performance-card h3 {
-      word-break: normal;
-      overflow-wrap: anywhere;
-    }
-
+    /* =========================================================
+       대로와 나나 · Travel Portfolio v4
+       A 사진 몰입형 첫 화면 + B 릴스 카드(9:16 전체 노출)
+       ========================================================= */
     :root {
-      --sand: #f5efe6;
-      --paper: #fffaf3;
-      --cream: #fffdf8;
-      --ink: #2f2a24;
-      --muted: #786c61;
-      --line: #e8dccd;
-      --terra: #c76f50;
-      --terra-dark: #9f4f38;
-      --sage: #6f806c;
-      --sky: #dfe9ed;
-      --shadow: 0 18px 50px rgba(65, 47, 31, 0.12);
-      --radius: 8px;
-      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --bg: #f3ece2;
+      --bg-deep: #e9ddcd;
+      --paper: #fbf8f3;
+      --ink: #1f1a15;
+      --ink-2: #463c33;
+      --muted: #7d7064;
+      --line: rgba(60, 42, 26, 0.12);
+      --terra: #b65c3c;
+      --terra-ink: #9a4a2f;
+      --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      --wrap: min(1200px, calc(100% - 64px));
+      --gutter: max(32px, calc((100% - 1200px) / 2));
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --shadow: 0 1px 2px rgba(50, 34, 20, 0.04), 0 12px 32px rgba(50, 34, 20, 0.07);
+      font-family: var(--sans);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       margin: 0;
+      overflow-x: clip;
+      background: var(--bg);
       color: var(--ink);
-      background: var(--cream);
-      line-height: 1.6;
-      letter-spacing: 0;
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
       word-break: keep-all;
       overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    img { max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p { margin: 0; }
+    ::selection { background: rgba(182, 92, 60, 0.22); }
 
-    button,
-    a.button {
-      min-height: 44px;
+    main { width: var(--wrap); margin: 0 auto; }
+
+    /* ---------- Buttons ---------- */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 24px;
       border: 1px solid transparent;
-      border-radius: var(--radius);
+      border-radius: 999px;
       font: inherit;
-      font-weight: 800;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
-      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      transition: background 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease), transform 220ms var(--ease);
     }
 
-    button:hover,
-    a.button:hover {
-      transform: translateY(-1px);
+    .button:hover { transform: translateY(-1px); }
+
+    .button:focus-visible, .nav-link:focus-visible, .segmented a:focus-visible, .reaction-control:focus-visible {
+      outline: 2px solid var(--terra);
+      outline-offset: 3px;
     }
 
-    .site-shell {
-      width: 100%;
-      min-height: 100vh;
-      background:
-        linear-gradient(180deg, rgba(245, 239, 230, 0.95) 0%, rgba(255, 250, 243, 0.92) 46%, #fffdf8 100%);
-    }
+    .button.primary { background: var(--terra); color: #fff; }
+    .button.primary:hover { background: var(--terra-ink); }
+    .button.secondary { border-color: rgba(60, 42, 26, 0.2); background: transparent; color: var(--ink); }
+    .button.secondary:hover { border-color: var(--ink); background: var(--paper); }
+    .button.is-disabled { opacity: 0.6; pointer-events: none; }
 
+    /* ---------- Top bar: 사진 위에서는 투명, 스크롤하면 밝은 유리 ---------- */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      border-bottom: 1px solid rgba(232, 220, 205, 0.78);
-      background: rgba(255, 250, 243, 0.92);
-      backdrop-filter: blur(14px);
+      z-index: 40;
+      height: 84px;
+      margin-bottom: -84px;
+      padding: 14px 0 0;
+      pointer-events: none;
     }
 
     .nav {
-      width: min(1180px, calc(100% - 48px));
-      min-height: 72px;
+      pointer-events: auto;
+      width: calc(100% - 2 * var(--gutter) + 24px);
+      min-height: 56px;
       margin: 0 auto;
+      padding: 8px 8px 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 22px;
+      gap: 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: #fff;
+      transition: background 300ms var(--ease), color 300ms var(--ease), border-color 300ms var(--ease), box-shadow 300ms var(--ease);
+    }
+
+    .is-scrolled .nav {
+      color: var(--ink);
+      border-color: rgba(255, 255, 255, 0.75);
+      background: rgba(251, 248, 243, 0.78);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      backdrop-filter: blur(20px) saturate(170%);
+      box-shadow: 0 10px 30px rgba(50, 34, 20, 0.1);
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-weight: 900;
+      font-size: 16px;
+      font-weight: 800;
       white-space: nowrap;
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      display: block;
+      width: 36px;
+      height: 36px;
       flex: 0 0 auto;
-      border-radius: 50%;
       overflow: hidden;
-      background: #f6d5a6;
-      border: 2px solid rgba(255, 255, 255, 0.88);
-      box-shadow: 0 8px 20px rgba(199, 111, 80, 0.28);
+      border-radius: 50%;
+      background: #f2d8b8;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7);
     }
 
-    .brand-mark img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      object-position: center;
-    }
+    .brand-mark img { width: 100%; height: 100%; display: block; object-fit: cover; }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .nav-links { display: flex; align-items: center; gap: 2px; }
 
     .nav-link {
-      padding: 9px 12px;
-      border-radius: var(--radius);
-      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 600;
+      opacity: 0.88;
+      transition: background 200ms var(--ease), opacity 200ms var(--ease);
     }
 
-    .nav-link:hover {
-      background: rgba(199, 111, 80, 0.08);
-      color: var(--ink);
-    }
+    .nav-link:hover { opacity: 1; background: rgba(255, 255, 255, 0.16); }
+    .is-scrolled .nav-link:hover { background: rgba(60, 42, 26, 0.07); }
 
-    .toolbar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .toolbar { display: flex; }
 
     .segmented {
-      display: inline-grid;
-      grid-auto-flow: column;
-      gap: 3px;
+      display: inline-flex;
+      gap: 2px;
       padding: 3px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      transition: background 300ms var(--ease), border-color 300ms var(--ease);
     }
 
-    .segmented button,
+    .is-scrolled .segmented { border-color: transparent; background: rgba(60, 42, 26, 0.07); }
+
     .segmented a {
-      min-width: 44px;
-      min-height: 34px;
+      min-width: 42px;
       padding: 6px 10px;
-      border: 0;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 900;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
       text-align: center;
+      opacity: 0.85;
     }
 
-    .segmented button.is-active,
-    .segmented a.is-active {
-      background: var(--ink);
-      color: #fff;
-      box-shadow: 0 7px 18px rgba(47, 42, 36, 0.14);
-    }
+    .segmented a.is-active { opacity: 1; background: #fff; color: var(--ink); }
+    .is-scrolled .segmented a.is-active { background: var(--ink); color: #fff; }
 
-    main {
-      width: min(1180px, calc(100% - 48px));
-      margin: 0 auto;
-    }
-
+    /* ---------- Hero: 화면 가득 여행 사진 ---------- */
     .hero {
-      min-height: calc(100vh - 72px);
-      display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(390px, 0.98fr);
-      gap: 54px;
-      align-items: center;
-      padding: 54px 0 34px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 18px;
-      color: var(--terra-dark);
-      font-size: 14px;
-      font-weight: 900;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 34px;
-      height: 2px;
-      background: var(--terra);
-    }
-
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-      text-wrap: pretty;
-    }
-
-    h1 {
-      margin-bottom: 18px;
-      font-size: clamp(44px, 6vw, 82px);
-      line-height: 0.95;
-      letter-spacing: 0;
-      white-space: nowrap;
-      text-wrap: nowrap;
-    }
-
-    .hero-copy {
-      max-width: 610px;
-      margin-bottom: 28px;
-      color: #4b4036;
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.42;
-    }
-
-    .hero-subcopy {
-      max-width: 620px;
-      margin-bottom: 34px;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .button-row {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      height: min(100vh, 920px);
+      min-height: 660px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 17px;
-      white-space: nowrap;
-    }
-
-    .button.primary {
-      background: var(--terra);
+      align-items: flex-end;
+      overflow: hidden;
       color: #fff;
-      box-shadow: 0 12px 28px rgba(199, 111, 80, 0.27);
-    }
-
-    .button.secondary {
-      border-color: var(--line);
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--ink);
+      background: #2a1f17;
     }
 
     .hero-visual {
-      position: relative;
-      min-height: 590px;
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: var(--sky);
-      box-shadow: var(--shadow);
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(20, 12, 6, 0.78) 0%, rgba(20, 12, 6, 0.42) 42%, rgba(20, 12, 6, 0) 72%),
+        linear-gradient(180deg, rgba(20, 12, 6, 0.4) 0%, rgba(20, 12, 6, 0) 22%, rgba(20, 12, 6, 0) 62%, rgba(20, 12, 6, 0.45) 100%);
     }
 
     .hero-photo {
       width: 100%;
       height: 100%;
-      min-height: 590px;
       display: block;
       object-fit: cover;
-      object-position: 58% bottom;
+      object-position: 55% 68%;
     }
 
-    .photo-placeholder {
-      position: absolute;
-      inset: 18px;
-      display: grid;
-      place-items: center;
-      border: 1.5px dashed rgba(47, 42, 36, 0.24);
-      border-radius: var(--radius);
-      color: rgba(47, 42, 36, 0.54);
-      background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16)),
-        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.24) 0 10px, rgba(255, 255, 255, 0.06) 10px 20px);
-      font-size: 14px;
-      font-weight: 900;
-      text-align: center;
+    .hero > div:first-child {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      margin: 0 0 clamp(56px, 8vh, 88px) var(--gutter);
     }
 
-    section {
-      padding: 78px 0;
-      border-top: 1px solid rgba(232, 220, 205, 0.82);
+    .eyebrow {
+      margin-bottom: 18px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      opacity: 0.85;
     }
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: clamp(64px, 8vw, 112px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+    }
+
+    .hero-copy {
+      margin-bottom: 14px;
+      font-size: clamp(18px, 1.8vw, 23px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subcopy {
+      max-width: 32em;
+      margin-bottom: 32px;
+      font-size: 16px;
+      line-height: 1.8;
+      opacity: 0.82;
+    }
+
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .hero .button.primary { background: #fff; color: var(--ink); }
+    .hero .button.primary:hover { background: var(--paper); }
+
+    .hero .button.secondary {
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero .button.secondary:hover { background: rgba(255, 255, 255, 0.26); border-color: rgba(255, 255, 255, 0.7); }
+
+    /* ---------- Sections ---------- */
+    section:not(.hero) {
+      padding: clamp(80px, 9vw, 120px) 0;
+      border-top: 1px solid var(--line);
+    }
+
+    #about { border-top: 0; padding-top: clamp(64px, 7vw, 96px); }
 
     .section-head {
       display: grid;
-      grid-template-columns: minmax(240px, 0.45fr) minmax(0, 0.55fr);
-      gap: 34px;
-      align-items: start;
-      margin-bottom: 32px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+      align-items: end;
+      gap: 20px 64px;
+      margin-bottom: clamp(36px, 4.5vw, 56px);
     }
 
     .section-label {
-      margin-bottom: 8px;
-      color: var(--terra-dark);
-      font-size: 13px;
-      font-weight: 900;
+      margin-bottom: 14px;
+      color: var(--terra);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
     }
 
     h2 {
-      margin-bottom: 0;
-      font-size: clamp(30px, 4vw, 48px);
-      line-height: 1.12;
-      letter-spacing: 0;
+      font-size: clamp(32px, 4vw, 50px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.045em;
       text-wrap: balance;
     }
 
-    .section-head p {
-      margin-bottom: 0;
-      color: var(--muted);
-      font-size: 17px;
+    .section-head > p { color: var(--muted); font-size: 16px; line-height: 1.8; }
+
+    h3 { font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -0.025em; }
+
+    /* ---------- Brands ---------- */
+    .partner-list { margin-bottom: clamp(48px, 6vw, 72px); }
+
+    .partner-list-title {
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 700;
     }
 
-    .intro-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 14px;
-    }
+    .brand-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-
-    .stat-card {
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow: 0 8px 22px rgba(65, 47, 31, 0.06);
-    }
-
-    .stat-card strong {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--ink);
-      font-size: 27px;
-      line-height: 1;
-    }
-
-    .stat-card span {
-      display: block;
-      color: var(--muted);
+    .brand-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 6px 15px 6px 11px;
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink-2);
       font-size: 13px;
-      font-weight: 800;
-      line-height: 1.4;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(50, 34, 20, 0.05);
     }
 
-    .info-card,
-    .content-card,
-    .contact-panel {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.68);
-      box-shadow: 0 8px 22px rgba(65, 47, 31, 0.06);
-    }
+    .brand-item img { width: 18px; height: 18px; object-fit: contain; border-radius: 4px; }
+    .brand-item img.logo-wide { width: 34px; }
 
-    .info-card {
-      padding: 22px;
-      min-height: 185px;
-    }
-
-    .info-card h3 {
-      margin-bottom: 8px;
-      font-size: 19px;
-    }
-
-    .info-card p {
-      margin-bottom: 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .insight-grid,
-    .funnel-grid,
-    .case-grid,
-    .offer-grid {
+    /* ---------- Big numbers ---------- */
+    .stats-grid, .insight-grid {
       display: grid;
-      gap: 14px;
-    }
-
-    .insight-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin-bottom: 24px;
-    }
-
-    .funnel-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .case-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: clamp(48px, 6vw, 72px);
     }
 
-    .offer-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .insight-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .stat-card, .insight-card {
+      padding: 26px 26px 24px;
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
     }
 
-    .insight-card,
-    .funnel-card,
-    .case-card,
-    .offer-card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.68);
-      box-shadow: 0 8px 22px rgba(65, 47, 31, 0.06);
-    }
+    .stat-card:first-child, .insight-card:first-child { background: var(--terra); color: #fff; }
+    .stat-card:first-child span, .insight-card:first-child span { color: rgba(255, 255, 255, 0.78); }
 
-    .insight-card {
-      padding: 18px;
-    }
-
-    .insight-card strong {
+    .stat-card strong, .insight-card strong {
       display: block;
-      margin-bottom: 8px;
-      color: var(--ink);
-      font-size: 25px;
+      margin-bottom: 10px;
+      font-size: clamp(34px, 3.8vw, 50px);
+      font-weight: 800;
       line-height: 1;
+      letter-spacing: -0.05em;
+      white-space: nowrap;
     }
 
-    .insight-card span,
-    .metric-note {
+    .insight-card strong { font-size: clamp(30px, 3.2vw, 44px); }
+
+    .stat-card span, .insight-card span {
+      display: block;
       color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 600;
       line-height: 1.45;
     }
 
-    .audience-detail-grid,
-    .reaction-grid,
-    .performance-grid {
+    /* ---------- Info notes ---------- */
+    .intro-grid {
       display: grid;
-      gap: 14px;
-      margin-top: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .audience-detail-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-bottom: 24px;
-    }
-
-    .audience-detail-card,
-    .reaction-card,
-    .performance-card {
+    .info-card {
+      padding: 28px 26px;
+      border-radius: 24px;
+      background: rgba(251, 248, 243, 0.55);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.68);
-      box-shadow: 0 8px 22px rgba(65, 47, 31, 0.06);
     }
 
-    .audience-detail-card {
-      padding: 18px;
-    }
+    .info-card h3 { margin-bottom: 10px; }
+    .info-card p { color: var(--muted); font-size: 15px; line-height: 1.75; }
 
-    .audience-detail-card h3 {
-      margin-bottom: 12px;
-      font-size: 17px;
-    }
-
-    .rank-list {
+    /* ---------- Audience detail ---------- */
+    .audience-detail-grid {
       display: grid;
-      gap: 9px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 800;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: clamp(48px, 6vw, 72px);
     }
+
+    .audience-detail-card, .performance-card, .reaction-card, .offer-card {
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .audience-detail-card { padding: 26px 28px 16px; }
+
+    .audience-detail-card h3 { margin-bottom: 10px; font-size: 15px; color: var(--muted); }
+
+    .rank-list { margin: 0; padding: 0; list-style: none; }
 
     .rank-list li {
       display: flex;
       justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(232, 220, 205, 0.56);
+      gap: 16px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 600;
     }
 
-    .rank-list li:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
+    .rank-list li:first-child { border-top: 0; }
+    .rank-list b { font-weight: 800; }
+    .rank-list li:first-child b { color: var(--terra); }
+
+    /* ---------- Funnel ---------- */
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .rank-list b {
-      color: var(--ink);
+    .funnel-card {
+      padding: 26px 24px;
+      border-radius: 24px;
+      background: rgba(251, 248, 243, 0.55);
+      border: 1px solid var(--line);
     }
+
+    .funnel-step {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .funnel-card:last-child .funnel-step { background: var(--terra); }
+    .funnel-card h3 { margin-bottom: 8px; }
+    .funnel-card p { color: var(--muted); font-size: 15px; line-height: 1.75; }
+
+    /* ---------- Featured reels: 9:16 썸네일 전체 + 정보는 아래 ---------- */
+    .performance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .performance-card {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 10px 18px;
+    }
+
+    .performance-thumb {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      margin-bottom: 16px;
+      overflow: hidden;
+      border-radius: 16px;
+      background: var(--bg-deep);
+    }
+
+    .performance-thumb img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      transition: transform 500ms var(--ease);
+    }
+
+    .performance-card:hover .performance-thumb img { transform: scale(1.03); }
+
+    .performance-card > :not(.performance-thumb) { margin-left: 8px; margin-right: 8px; }
+
+    .tag {
+      align-self: flex-start;
+      margin-bottom: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(182, 92, 60, 0.1);
+      color: var(--terra-ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .performance-card h3 { margin-bottom: 14px; font-size: 16px; line-height: 1.4; }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .metric b {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    .metric:first-child b { color: var(--terra); }
+
+    .metric span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 600; }
+
+    .performance-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-bottom: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .performance-meta span { color: var(--ink-2); font-size: 12px; font-weight: 600; }
+
+    .performance-card p { color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+    .performance-actions { margin-top: auto; padding-top: 16px; }
+
+    .performance-actions .button {
+      width: 100%;
+      min-height: 42px;
+      font-size: 13px;
+      background: var(--bg);
+      border-color: transparent;
+    }
+
+    .performance-actions .button:hover { background: var(--ink); color: #fff; }
+
+    /* ---------- Follower reactions ---------- */
+    .reaction-carousel { position: relative; }
 
     .reaction-grid {
       display: flex;
-      grid-template-columns: none;
       gap: 14px;
       overflow-x: auto;
-      padding: 2px 4px 14px;
+      padding: 4px 2px 24px;
       scroll-snap-type: x mandatory;
-      scrollbar-color: rgba(199, 111, 80, 0.44) rgba(232, 220, 205, 0.42);
+      scrollbar-width: none;
     }
 
-    .reaction-carousel {
-      position: relative;
+    .reaction-grid::-webkit-scrollbar { display: none; }
+
+    .reaction-card {
+      flex: 0 0 min(280px, 78vw);
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      padding: 10px 10px 18px;
+      scroll-snap-align: start;
     }
+
+    .reaction-shot { overflow: hidden; border-radius: 16px; background: #fff; }
+    .reaction-shot img { width: 100%; height: auto; display: block; }
+    .reaction-card p { padding: 0 8px; font-size: 14px; font-weight: 650; line-height: 1.55; }
 
     .reaction-controls {
-      pointer-events: none;
       position: absolute;
-      inset: 0;
+      inset: 0 -20px 24px;
       z-index: 3;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 8px;
+      pointer-events: none;
     }
 
     .reaction-control {
       pointer-events: auto;
       width: 46px;
       height: 46px;
-      display: inline-grid;
-      place-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.48);
-      border-radius: 999px;
-      background: rgba(42, 34, 29, 0.44);
-      color: #fff;
-      font-size: 22px;
-      font-weight: 900;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 10px 24px rgba(65, 47, 31, 0.16);
-    }
-
-    .reaction-control:hover {
-      color: #fff;
-      background: var(--terracotta);
-      border-color: var(--terracotta);
-    }
-
-    .reaction-card {
-      flex: 0 0 min(286px, 82vw);
-      padding: 16px;
-      min-height: auto;
-      display: grid;
-      align-content: start;
-      gap: 16px;
-      scroll-snap-align: start;
-    }
-
-    .reaction-shot {
-      min-height: auto;
       display: grid;
       place-items: center;
-      overflow: hidden;
-      border: 1px solid rgba(232, 220, 205, 0.8);
-      border-radius: calc(var(--radius) - 4px);
-      background: #fff;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 900;
-      text-align: center;
-    }
-
-    .reaction-shot img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .reaction-card p {
-      margin: 0;
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 900;
-      line-height: 1.5;
-    }
-
-    .performance-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .performance-card {
-      padding: 18px;
-    }
-
-    .performance-thumb {
-      width: min(48%, 150px);
-      aspect-ratio: 9 / 16;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 16px;
-      border: 1px dashed rgba(199, 111, 80, 0.42);
-      border-radius: calc(var(--radius) - 4px);
-      background: rgba(245, 239, 230, 0.68);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 900;
-      line-height: 1.35;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .performance-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .performance-thumb.has-image {
-      border-style: solid;
-      background: #eee;
-    }
-
-    .performance-card h3 {
-      margin-bottom: 8px;
-      font-size: 18px;
-      line-height: 1.35;
-    }
-
-    .performance-card p {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .performance-actions {
-      margin-top: 14px;
-    }
-
-    .performance-actions .button {
-      width: 100%;
-      padding: 10px 12px;
-      font-size: 13px;
-    }
-
-    .button.is-disabled {
-      opacity: 0.72;
-      pointer-events: none;
-    }
-
-    .performance-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 12px;
-    }
-
-    .performance-meta span {
-      padding: 7px 9px;
-      border-radius: 999px;
-      background: rgba(245, 239, 230, 0.76);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .funnel-card {
-      padding: 20px;
-      min-height: 190px;
-    }
-
-    .funnel-step {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 16px;
-      border-radius: 50%;
-      background: var(--terra);
-      color: #fff;
-      font-weight: 900;
-      box-shadow: 0 8px 20px rgba(199, 111, 80, 0.22);
-    }
-
-    .funnel-card h3,
-    .case-card h3,
-    .offer-card h3 {
-      margin-bottom: 9px;
-      font-size: 18px;
-      line-height: 1.35;
-    }
-
-    .funnel-card p,
-    .case-card p,
-    .offer-card p {
-      margin-bottom: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.55;
-    }
-
-    .case-card {
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .case-media {
-      position: relative;
-      width: min(58%, 210px);
-      aspect-ratio: 9 / 16;
-      min-height: 0;
-      margin: 22px auto;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #eadfce;
-      box-shadow: 0 10px 28px rgba(65, 47, 31, 0.08);
-    }
-
-    .case-card {
-      background: linear-gradient(180deg, rgba(245, 239, 230, 0.76) 0 48%, rgba(255, 255, 255, 0.72) 48% 100%);
-    }
-
-    .case-card .photo-placeholder {
-      inset: 10px;
-      font-size: 13px;
-      line-height: 1.35;
-      word-break: keep-all;
-    }
-
-    .case-body {
-      padding: 18px;
-    }
-
-    .metric-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin: 14px 0;
-    }
-
-    .metric {
-      padding: 10px;
-      border-radius: var(--radius);
-      background: rgba(245, 239, 230, 0.66);
-    }
-
-    .metric b {
-      display: block;
-      color: var(--ink);
-      font-size: 18px;
-      line-height: 1.1;
-    }
-
-    .metric span {
-      display: block;
-      margin-top: 3px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .offer-card {
-      padding: 22px;
-    }
-
-    .check-list {
-      display: grid;
-      gap: 8px;
-      margin: 14px 0 0;
-      padding: 0;
-      list-style: none;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .check-list li::before {
-      content: "✓";
-      margin-right: 8px;
-      color: var(--terra-dark);
-      font-weight: 900;
-    }
-
-    .content-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .content-card {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      min-height: 430px;
-    }
-
-    .thumb-slot {
-      position: relative;
-      aspect-ratio: 9 / 16;
-      min-height: 230px;
-      background: #eadfce;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .thumb-slot .photo-placeholder {
-      inset: 12px;
-      font-size: 13px;
-    }
-
-    .content-body {
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      padding: 16px;
-    }
-
-    .tag {
-      align-self: flex-start;
-      margin-bottom: 10px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: rgba(111, 128, 108, 0.14);
-      color: var(--sage);
-      font-size: 12px;
-      font-weight: 900;
-    }
-
-    .content-body h3 {
-      margin-bottom: 8px;
-      font-size: 17px;
-      line-height: 1.35;
-    }
-
-    .content-body p {
-      margin-bottom: 16px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .content-body .button {
-      width: 100%;
-      margin-top: auto;
-      padding: 10px 12px;
-      font-size: 14px;
-    }
-
-    .brand-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
-      align-items: center;
-    }
-
-    .brand-item {
-      min-height: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 7px;
-      padding: 0;
       border: 0;
-      border-radius: 0;
-      background: transparent;
-      color: #54483d;
-      font-size: 12px;
-      font-weight: 900;
-      text-align: left;
-    }
-
-    .brand-item img {
-      width: 22px;
-      height: 22px;
-      flex: 0 0 22px;
-      object-fit: contain;
-      border-radius: 4px;
-    }
-
-    .brand-item img.logo-wide {
-      width: 38px;
-      flex-basis: 38px;
-      border-radius: 0;
-    }
-
-    .brand-item span {
-      min-width: 0;
-      line-height: 1.25;
-    }
-
-    .partner-list {
-      margin: -8px 0 28px;
-      padding: 18px 0 4px;
-      border-top: 1px solid rgba(232, 220, 205, 0.72);
-      border-bottom: 1px solid rgba(232, 220, 205, 0.72);
-    }
-
-    .partner-list-title {
-      margin: 0 0 12px;
-      color: var(--terra-dark);
-      font-size: 13px;
-      font-weight: 900;
-    }
-
-    .contact-panel {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 24px;
-      align-items: center;
-      padding: 28px;
+      border-radius: 50%;
       background: var(--ink);
       color: #fff;
-      box-shadow: 0 18px 50px rgba(47, 42, 36, 0.18);
+      font: inherit;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(30, 20, 12, 0.22);
+      transition: background 200ms var(--ease);
     }
 
-    .contact-panel h2 {
-      margin-bottom: 10px;
+    .reaction-control:hover { background: var(--terra); }
+
+    /* ---------- Offers ---------- */
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .offer-card { padding: 30px 28px 26px; }
+    .offer-card h3 { margin-bottom: 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.04em; }
+    .offer-card > p { margin-bottom: 20px; color: var(--muted); font-size: 15px; line-height: 1.75; }
+
+    .check-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+
+    .check-list li {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink-2);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ---------- Contact: 사진으로 마무리 ---------- */
+    section#contact { border-top: 0; padding-top: 0; }
+
+    .contact-panel {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 28px 48px;
+      padding: clamp(40px, 5vw, 64px);
+      border-radius: 32px;
+      background:
+        linear-gradient(90deg, rgba(20, 12, 6, 0.88) 0%, rgba(20, 12, 6, 0.62) 55%, rgba(20, 12, 6, 0.3) 100%),
+        url("assets/daeronana-hero-enhanced-v4.jpg") 50% 40% / cover;
       color: #fff;
-      font-size: clamp(28px, 3.5vw, 42px);
     }
 
-    .contact-panel p {
-      max-width: 650px;
-      margin-bottom: 0;
-      color: rgba(255, 255, 255, 0.74);
-    }
+    .contact-panel h2 { max-width: 14em; margin-bottom: 14px; color: #fff; font-size: clamp(30px, 3.8vw, 48px); }
+    .contact-panel p { max-width: 34em; color: rgba(255, 255, 255, 0.78); font-size: 16px; line-height: 1.8; }
 
-    .contact-panel .button {
-      background: var(--paper);
-      color: var(--ink);
-    }
+    .contact-panel .button { min-height: 56px; padding: 0 28px; background: #fff; color: var(--ink); font-size: 16px; }
+    .contact-panel .button:hover { background: var(--paper); }
 
     footer {
-      width: min(1180px, calc(100% - 48px));
+      width: var(--wrap);
       margin: 0 auto;
-      padding: 26px 0 44px;
-      display: grid;
-      gap: 4px;
+      padding: 36px 0 52px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 24px;
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.45;
+      font-size: 13px;
+    }
+
+    /* ---------- Tablet ---------- */
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .performance-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @media (max-width: 920px) {
-      .nav {
-        min-height: auto;
-        padding: 14px 0;
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .nav-links,
-      .toolbar {
-        justify-content: flex-start;
-      }
-
-      .hero,
-      .section-head,
-      .stats-grid,
-      .intro-grid,
-      .insight-grid,
-      .funnel-grid,
-      .case-grid,
-      .offer-grid,
-      .audience-detail-grid,
-      .reaction-grid,
-      .performance-grid,
-      .contact-panel {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        min-height: auto;
-        padding-top: 38px;
-      }
-
-      .hero-visual {
-        min-height: 0;
-        aspect-ratio: 4 / 5;
-      }
-
-      .hero-photo {
-        min-height: 0;
-        height: 100%;
-        object-position: center;
-      }
-
-      .content-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .brand-cloud {
-        gap: 10px 14px;
-      }
+      :root { --wrap: calc(100% - 40px); --gutter: 20px; }
+      .section-head { grid-template-columns: 1fr; align-items: start; }
+      .insight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .funnel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .performance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .offer-grid, .intro-grid { grid-template-columns: 1fr; }
+      .contact-panel { grid-template-columns: 1fr; align-items: start; }
     }
 
+    /* ---------- Mobile ---------- */
     @media (max-width: 560px) {
-      .nav,
-      main,
-      footer {
-        width: min(100% - 28px, 420px);
-      }
+      :root { --wrap: calc(100% - 32px); --gutter: 16px; }
+
+      body { font-size: 15px; }
+
+      .topbar { height: 112px; margin-bottom: -112px; padding-top: 10px; }
 
       .nav {
-        padding: 8px 0;
-        align-items: center;
-        gap: 9px;
+        width: calc(100% - 20px);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "brand toolbar" "links links";
+        gap: 4px 8px;
+        padding: 6px 6px 4px 10px;
+        border-radius: 24px;
       }
 
-      .brand {
-        gap: 7px;
-        font-size: 15px;
+      .brand { grid-area: brand; font-size: 15px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .toolbar { grid-area: toolbar; }
+      .segmented a { min-width: 34px; padding: 5px 7px; font-size: 11px; }
+
+      .nav-links { grid-area: links; display: flex; justify-content: space-between; }
+      .nav-link { padding: 6px 8px; font-size: 13px; }
+
+      .hero { height: min(92svh, 780px); min-height: 640px; }
+
+      .hero-visual::after {
+        background: linear-gradient(180deg, rgba(20, 12, 6, 0.5) 0%, rgba(20, 12, 6, 0) 20%, rgba(20, 12, 6, 0) 36%, rgba(20, 12, 6, 0.9) 78%);
       }
 
-      .brand-mark {
-        width: 30px;
-        height: 30px;
-        font-size: 12px;
-      }
+      .hero-photo { object-position: 52% 70%; }
 
-      .nav-links {
-        gap: 4px;
-        justify-content: center;
-      }
+      .hero > div:first-child { margin: 0 16px 28px; }
 
-      .nav-link {
-        padding: 5px 10px;
-        font-size: 13px;
-      }
+      .eyebrow { margin-bottom: 12px; font-size: 11px; }
+      h1 { margin-bottom: 12px; font-size: 56px; }
+      .hero-copy { margin-bottom: 10px; font-size: 17px; }
+      .hero-subcopy { margin-bottom: 22px; font-size: 14px; line-height: 1.7; }
 
-      .segmented button,
-      .segmented a {
-        min-height: 30px;
-        padding: 5px 9px;
-        font-size: 12px;
-      }
+      .button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .button-row .button.primary { grid-column: 1 / -1; }
 
-      h1 {
-        font-size: 40px;
-        line-height: 1;
-      }
+      section:not(.hero) { padding: 64px 0; }
+      #about { padding-top: 48px; }
 
-      h2 {
-        font-size: 31px;
-        line-height: 1.18;
-      }
+      h2 { font-size: 30px; }
+      .section-head { gap: 14px; }
+      .section-head > p { font-size: 15px; }
 
-      .hero-copy {
-        margin-bottom: 22px;
-        font-size: 17px;
-        line-height: 1.45;
-      }
+      .brand-item { min-height: 34px; padding: 5px 11px 5px 8px; font-size: 12px; }
 
-      .hero-subcopy,
-      .section-head p {
-        font-size: 15px;
-        line-height: 1.78;
-      }
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .stat-card:first-child { grid-column: 1 / -1; }
+      .stat-card, .insight-card { padding: 20px 18px; border-radius: 20px; }
+      .stat-card strong { font-size: 32px; }
+      .stat-card:first-child strong { font-size: 44px; }
+      .insight-grid { gap: 10px; }
+      .insight-card strong { font-size: 26px; }
+      .stat-card span, .insight-card span { font-size: 12px; }
 
-      section {
-        padding: 52px 0;
-      }
+      .audience-detail-grid { grid-template-columns: 1fr; gap: 10px; }
+      .audience-detail-card { padding: 22px 22px 10px; border-radius: 20px; }
 
-      .section-head {
-        gap: 18px;
-        margin-bottom: 24px;
-      }
+      .funnel-grid { grid-template-columns: 1fr; gap: 10px; }
+      .funnel-card { display: grid; grid-template-columns: 36px 1fr; column-gap: 16px; padding: 20px; border-radius: 20px; }
+      .funnel-step { grid-row: 1 / span 2; margin: 0; }
+      .funnel-card h3 { margin: 6px 0 4px; }
 
-      .stat-card,
-      .insight-card,
-      .info-card,
-      .funnel-card,
-      .offer-card,
-      .audience-detail-card,
-      .reaction-card,
-      .performance-card {
-        padding: 18px;
-        min-height: auto;
-      }
+      .performance-grid { gap: 10px; }
+      .performance-card { padding: 6px 6px 14px; border-radius: 20px; }
+      .performance-thumb { margin-bottom: 12px; border-radius: 14px; }
+      .performance-card > :not(.performance-thumb) { margin-left: 6px; margin-right: 6px; }
+      .tag { font-size: 10px; padding: 3px 8px; }
+      .performance-card h3 { font-size: 14px; margin-bottom: 10px; }
+      .metric-row { gap: 4px; }
+      .metric b { font-size: 19px; }
+      .metric span { font-size: 11px; }
+      .performance-meta { gap: 2px 8px; padding-top: 10px; }
+      .performance-meta span { font-size: 11px; }
+      .performance-card p { font-size: 12px; line-height: 1.6; }
+      .performance-actions { padding-top: 12px; }
+      .performance-actions .button { min-height: 38px; font-size: 12px; }
 
-      .stat-card strong,
-      .insight-card strong {
-        font-size: 24px;
-        line-height: 1.15;
-      }
+      .reaction-controls { inset: 0 -6px 24px; }
+      .reaction-control { width: 40px; height: 40px; font-size: 19px; }
 
-      .info-card p,
-      .funnel-card p,
-      .case-card p,
-      .offer-card p,
-      .performance-card p,
-      .content-body p {
-        font-size: 14px;
-        line-height: 1.72;
-      }
-
-      .button-row,
-      .toolbar {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .button-row .button {
-        width: 100%;
-      }
-
-      .segmented {
-        grid-auto-columns: 1fr;
-      }
-
-      .toolbar {
-        align-items: center;
-        gap: 8px;
-      }
-
-      .toolbar .segmented {
-        width: min(100%, 280px);
-      }
-
-      .content-grid {
-        grid-template-columns: 1fr;
-      }
-
-    }
-
-    @media (max-width: 380px) {
-      .nav,
-      main,
-      footer {
-        width: calc(100% - 24px);
-      }
-
-      .brand {
-        font-size: 14px;
-      }
-
-      .brand-mark {
-        width: 28px;
-        height: 28px;
-      }
-
-      .nav-link {
-        padding: 5px 8px;
-        font-size: 12px;
-      }
-
-      .segmented button,
-      .segmented a {
-        min-width: 42px;
-        padding: 5px 8px;
-        font-size: 12px;
-      }
-
-      .eyebrow {
-        gap: 7px;
-        font-size: 12px;
-      }
-
-      .eyebrow::before {
-        width: 26px;
-      }
-
-      h1 {
-        font-size: 36px;
-      }
-
-      h2 {
-        font-size: 28px;
-        line-height: 1.2;
-      }
-
-      .hero {
-        padding-top: 30px;
-      }
-
-      .hero-copy {
-        font-size: 16px;
-      }
-
-      .hero-subcopy,
-      .section-head p {
-        font-size: 14px;
-        line-height: 1.76;
-      }
-
-      .button {
-        padding: 11px 14px;
-      }
-
-      .stat-card strong,
-      .insight-card strong {
-        font-size: 22px;
-      }
-
-      .brand-cloud {
-        gap: 10px 12px;
-      }
-
-      .brand-item {
-        font-size: 11px;
-      }
+      .offer-card { padding: 24px 20px 20px; border-radius: 20px; }
 
       .contact-panel {
-        padding: 22px;
+        padding: 32px 22px 22px;
+        border-radius: 26px;
+        background:
+          linear-gradient(180deg, rgba(20, 12, 6, 0.72) 0%, rgba(20, 12, 6, 0.92) 100%),
+          url("assets/daeronana-hero-enhanced-v4.jpg") 50% 40% / cover;
       }
+
+      .contact-panel .button { width: 100%; font-size: 15px; }
+
+      footer { flex-direction: column; font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
+  <style>
+    /* =========================================================
+       v5 · 모션 + 디테일
+       1 페이드 인 · 2 마키 · 3 카운트업 · 4 스태거 · 5 패럴랙스 · 6 슬라이드 인 · 7 이징
+       '동작 줄이기' 설정이면 모두 꺼지고 바로 보입니다.
+       ========================================================= */
+    :root {
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);   /* 7 이징: 빠르게 출발, 부드럽게 멈춤 */
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    /* 스크롤 진행 바 */
+    .topbar::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      width: 100%;
+      height: 2px;
+      background: var(--terra);
+      transform: scaleX(var(--progress, 0));
+      transform-origin: 0 50%;
+    }
+
+    /* 현재 보고 있는 섹션 메뉴 표시 */
+    .nav-link { position: relative; }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--terra);
+      transform: translateX(-50%) scale(0);
+      transition: transform 400ms var(--ease-out);
+    }
+
+    .nav-link.is-current { opacity: 1; }
+    .nav-link.is-current::after { transform: translateX(-50%) scale(1); }
+
+    /* 카드 호버: 살짝 떠오름 */
+    .stat-card, .insight-card, .info-card, .funnel-card, .offer-card, .audience-detail-card, .performance-card, .reaction-card {
+      transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out), opacity 900ms var(--ease-out);
+    }
+
+    @media (hover: hover) {
+      .stat-card:hover, .insight-card:hover, .offer-card:hover, .performance-card:hover, .reaction-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 2px 4px rgba(50, 34, 20, 0.05), 0 22px 44px rgba(50, 34, 20, 0.12);
+      }
+    }
+
+    /* 히어로 스크롤 안내 */
+    .hero::after {
+      content: "SCROLL";
+      position: absolute;
+      z-index: 2;
+      right: var(--gutter);
+      bottom: clamp(56px, 8vh, 88px);
+      padding-bottom: 54px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      writing-mode: vertical-rl;
+      background: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)) 50% 100% / 1px 44px no-repeat;
+    }
+
+    /* 2 마키: 협업 브랜드가 두 줄로 반대 방향으로 흐름 */
+    .marquee {
+      display: grid;
+      gap: 10px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    }
+
+    .marquee-row { overflow: hidden; }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee var(--marquee-duration, 70s) linear infinite;
+    }
+
+    .marquee-track > * { margin-right: 8px; flex: 0 0 auto; }
+    .marquee-row:nth-child(2) .marquee-track { animation-direction: reverse; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ---------- 첫 화면 등장 ---------- */
+    .js .hero-photo { animation: hero-zoom 2600ms var(--ease-out) both; }
+
+    @keyframes hero-zoom {
+      from { transform: scale(1.12); filter: brightness(0.7); }
+      to { transform: scale(1); filter: none; }
+    }
+
+    .js .hero > div:first-child > * {
+      animation: hero-rise 1100ms var(--ease-out) both;
+    }
+
+    .js .hero > div:first-child > :nth-child(1) { animation-delay: 300ms; }
+    .js .hero > div:first-child > :nth-child(2) { animation-delay: 420ms; }
+    .js .hero > div:first-child > :nth-child(3) { animation-delay: 560ms; }
+    .js .hero > div:first-child > :nth-child(4) { animation-delay: 680ms; }
+    .js .hero > div:first-child > :nth-child(5) { animation-delay: 800ms; }
+
+    @keyframes hero-rise {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .js .topbar .nav { animation: fade-in 1200ms var(--ease-out) 900ms both; }
+    .js .hero::after { animation: fade-in 1200ms var(--ease-out) 1400ms both; }
+
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+    /* 5 패럴랙스: 스크롤하면 사진이 더 느리게 움직임 (스크립트가 값 지정) */
+    .hero-visual { will-change: transform; }
+    .hero > div:first-child { will-change: transform, opacity; }
+
+    /* ---------- 1 페이드 인 · 4 스태거 · 6 슬라이드 인 ---------- */
+    .js [data-reveal] {
+      opacity: 0;
+      transform: translateY(36px);
+      transition:
+        opacity 1000ms var(--ease-out) calc(var(--i, 0) * 110ms),
+        transform 1000ms var(--ease-out) calc(var(--i, 0) * 110ms);
+    }
+
+    .js [data-reveal="left"] { transform: translateX(-56px); }
+    .js [data-reveal="right"] { transform: translateX(56px); }
+    .js [data-reveal="zoom"] { transform: scale(0.96); }
+
+    .js [data-reveal].is-in { opacity: 1; transform: none; }
+
+    /* 등장이 끝난 카드는 호버 전환만 빠르게 */
+    .js [data-reveal].is-done { transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out); }
+
+    @media (max-width: 560px) {
+      .hero::after { display: none; }
+      .marquee { gap: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+      .js .hero-photo, .js .hero > div:first-child > *, .js .topbar .nav { animation: none; }
+      .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+  <style>
+    /* ===== v6 · 라인형 카드: 박스를 걷어내고 선과 큰 숫자로 ===== */
+    .stats-grid, .insight-grid { gap: 0; }
+    .stat-card, .insight-card,
+    .stat-card:first-child, .insight-card:first-child {
+      padding: 22px 24px 8px 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink);
+    }
+    .stat-card + .stat-card, .insight-card + .insight-card { padding-left: 24px; border-left: 1px solid var(--line); }
+    .stat-card:first-child span, .insight-card:first-child span { color: var(--muted); }
+    .stat-card strong { font-size: clamp(44px, 5.6vw, 76px); margin-bottom: 14px; }
+    .insight-card strong { font-size: clamp(36px, 4.2vw, 58px); }
+    .stat-card:first-child strong, .insight-card:first-child strong { color: var(--terra); }
+
+    .intro-grid { counter-reset: note; gap: 0 32px; }
+    .info-card { counter-increment: note; padding: 20px 0 0; border: 0; border-top: 1px solid var(--ink); border-radius: 0; background: none; }
+    .info-card::before { content: counter(note, decimal-leading-zero); display: block; margin-bottom: 18px; color: var(--terra); font-size: 13px; font-weight: 800; letter-spacing: 0.08em; }
+    .info-card h3 { font-size: 20px; }
+
+    .audience-detail-grid { gap: 0 32px; }
+    .audience-detail-card { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+    .audience-detail-card h3 { padding-bottom: 12px; border-bottom: 2px solid var(--ink); color: var(--ink); }
+    .rank-list li { padding: 15px 0; font-size: 16px; }
+    .rank-list li:first-child { border-top: 0; }
+
+    .funnel-grid { gap: 0 24px; position: relative; }
+    .funnel-grid::before { content: ""; position: absolute; top: 18px; left: 18px; right: 18px; height: 1px; background: var(--ink); opacity: 0.25; transform-origin: 0 50%; }
+    .funnel-card { position: relative; padding: 0; border: 0; border-radius: 0; background: none; }
+    .funnel-step { position: relative; margin-bottom: 26px; box-shadow: 0 0 0 8px var(--bg); }
+
+    .performance-grid { gap: 40px 20px; }
+    .performance-card { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+    .performance-thumb { border-radius: 18px; box-shadow: 0 18px 40px rgba(50, 34, 20, 0.16); }
+    .performance-card > :not(.performance-thumb) { margin-left: 2px; margin-right: 2px; }
+    .performance-meta { border-top-color: var(--ink); }
+    .performance-actions .button { background: none; border-color: var(--ink); }
+
+    .reaction-card { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+    .reaction-shot { box-shadow: 0 14px 32px rgba(50, 34, 20, 0.12); }
+    .reaction-card p { padding: 0 2px; }
+
+    .offer-grid { gap: 0; }
+    .offer-card { padding: 26px 28px 8px 0; border-radius: 0; background: none; box-shadow: none; }
+    .offer-card + .offer-card { padding-left: 28px; border-left: 1px solid var(--line); }
+    .check-list { gap: 0; }
+    .check-list li { padding: 11px 0 11px 22px; border-radius: 0; background: none; border-top: 1px solid var(--line); position: relative; }
+    .check-list li::before { content: ""; position: absolute; left: 0; top: 50%; width: 10px; height: 2px; background: var(--terra); }
+
+    @media (max-width: 920px) {
+      .insight-card:nth-child(3) { padding-left: 0; border-left: 0; }
+      .insight-card:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .offer-card + .offer-card { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .funnel-grid::before { display: none; }
+    }
+    @media (max-width: 560px) {
+      .stats-grid { gap: 0; }
+      .stat-card, .stat-card:first-child { padding: 18px 12px 14px 0; border-radius: 0; }
+      .stat-card:first-child { padding-right: 0; border-bottom: 1px solid var(--line); }
+      .stat-card + .stat-card { padding-left: 14px; }
+      .stat-card:nth-child(2) { padding-left: 0; border-left: 0; }
+      .stat-card:first-child strong { font-size: 56px; }
+      .stat-card strong { font-size: 34px; }
+      .insight-card, .insight-card:first-child { padding: 18px 12px 14px 0; border-radius: 0; }
+      .insight-card + .insight-card { padding-left: 14px; }
+      .insight-card:nth-child(3) { padding-left: 0; }
+      .insight-card strong { font-size: 30px; }
+      .intro-grid { gap: 28px; }
+      .audience-detail-grid { gap: 28px; }
+      .audience-detail-card { padding: 0; border-radius: 0; }
+      .funnel-grid { gap: 0; }
+      .funnel-card { padding: 18px 0; border-radius: 0; border-top: 1px solid var(--line); }
+      .funnel-card:first-child { border-top: 0; }
+      .performance-grid { gap: 28px 12px; }
+      .performance-card { padding: 0; border-radius: 0; }
+      .performance-thumb { border-radius: 14px; }
+      .offer-card { padding: 22px 0 10px; border-radius: 0; }
+    }
+  </style>
+  <style>
+    /* ----- v6: 굵은 기준선 (스크롤하면 왼쪽에서 그어짐) ----- */
+    .stats-grid, .insight-grid, .offer-grid { position: relative; }
+    .stats-grid::before, .insight-grid::before, .offer-grid::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--ink); transform-origin: 0 50%;
+    }
+    .js [data-reveal="line"] { opacity: 1; transform: none; }
+    .js [data-reveal="line"]::before { transform: scaleX(0); transition: transform 1400ms var(--ease-out); }
+    .js .funnel-grid[data-reveal="line"]::before { transition-delay: 200ms; }
+    .js [data-reveal="line"].is-in::before { transform: scaleX(1); }
+
+    /* ----- v6: 박스가 없으니 카드 들림 대신 사진·숫자만 반응 ----- */
+    @media (hover: hover) {
+      .stat-card:hover, .insight-card:hover, .offer-card:hover, .performance-card:hover, .reaction-card:hover { transform: none; box-shadow: none; }
+      .performance-thumb, .reaction-shot { transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out); }
+      .performance-card:hover .performance-thumb, .reaction-card:hover .reaction-shot { transform: translateY(-6px); box-shadow: 0 28px 56px rgba(50, 34, 20, 0.22); }
+      .performance-card:hover .performance-thumb img { transform: none; }
+      .performance-actions .button:hover { background: var(--ink); color: #fff; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-reveal="line"]::before { transform: none; transition: none; }
+    }
+  </style>
+  <style>
+    /* ----- 언어별 보정 ----- */
+    html[lang="ja"] {
+      --sans: "Pretendard Variable", Pretendard, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    }
+    html[lang="zh-Hans"] {
+      --sans: "Pretendard Variable", Pretendard, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+    html[lang="ja"] body, html[lang="zh-Hans"] body {
+      font-family: var(--sans);
+      word-break: normal;
+      line-break: strict;
+      overflow-wrap: anywhere;
+    }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3,
+    html[lang="zh-Hans"] h1, html[lang="zh-Hans"] h2, html[lang="zh-Hans"] h3 { letter-spacing: -0.02em; }
+
+    .name-en {
+      display: block;
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: clamp(20px, 2.2vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    html[lang="en"] h1, html[lang="zh-Hans"] h1 { font-size: clamp(56px, 6vw, 88px); letter-spacing: -0.04em; white-space: nowrap; }
+    .segmented a { white-space: nowrap; }
+    @media (max-width: 560px) {
+      .nav { grid-template-columns: minmax(0, 1fr) auto; }
+      .brand, .nav-links { min-width: 0; }
+      .brand > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+      html[lang="ja"] .brand { font-size: 13px; gap: 8px; white-space: normal; line-height: 1.2; }
+      html[lang="ja"] .brand > span:last-child { max-width: 7.5em; text-overflow: clip; }
+      html[lang="en"] h1, html[lang="zh-Hans"] h1 { font-size: 48px; }
+      .name-en { font-size: 18px; }
+      html[lang="ja"] .nav-link { padding: 6px 4px; font-size: 12px; letter-spacing: -0.02em; white-space: nowrap; }
+    }
+  </style>
+  <script>if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <div class="site-shell">
@@ -1283,45 +1151,45 @@
         <div class="partner-list" id="partners" aria-label="合作品牌">
           <p class="partner-list-title">合作品牌精选</p>
           <div class="brand-cloud">
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=dji.com" alt="" loading="lazy"><span>DJI</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=visa.com" alt="" loading="lazy"><span>Visa</span></div>
-            <div class="brand-item"><img class="logo-wide" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/JCB_logo.svg" alt="" loading="lazy"><span>JCB</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=unionpayintl.com" alt="" loading="lazy"><span>银联</span></div>
-            <div class="brand-item"><img src="assets/kakaopay-icon.svg" alt="" loading="lazy"><span>Kakao Pay</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=insta360.com" alt="" loading="lazy"><span>Insta360</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=samsung.com" alt="" loading="lazy"><span>三星电子</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=hanatour.com" alt="" loading="lazy"><span>哈拿多乐</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=klook.com" alt="" loading="lazy"><span>客路</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=trip.com" alt="" loading="lazy"><span>携程</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=skyscanner.com" alt="" loading="lazy"><span>天巡</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=airbnb.com" alt="" loading="lazy"><span>爱彼迎</span></div>
-            <div class="brand-item"><img class="logo-wide" src="https://upload.wikimedia.org/wikipedia/en/5/54/USJLogo2024.png" alt="" loading="lazy"><span>日本环球影城</span></div>
-            <div class="brand-item"><img class="logo-wide" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/AEON_logo.svg" alt="" loading="lazy"><span>永旺</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=donki.com" alt="" loading="lazy"><span>唐吉诃德</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=ppih.co.jp" alt="" loading="lazy"><span>PPIH</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=discovertokushima.net" alt="" loading="lazy"><span>德岛旅游机构</span></div>
-            <div class="brand-item"><img src="assets/seoul-logo.png" alt="首尔标志" loading="lazy"><span>首尔</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=myrealtrip.com" alt="" loading="lazy"><span>MyRealTrip</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=cathaypacific.com" alt="" loading="lazy"><span>国泰航空</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=flypeach.com" alt="" loading="lazy"><span>乐桃航空</span></div>
-            <div class="brand-item"><img src="assets/tway-logo.png" alt="德威航空标志" loading="lazy"><span>德威航空（Trinity Air）</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=gu-global.com" alt="" loading="lazy"><span>GU</span></div>
-            <div class="brand-item"><img src="assets/sk-telecom-logo.png" alt="" loading="lazy"><span>SK Telecom</span></div>
-            <div class="brand-item"><img class="logo-wide" src="assets/familymart-logo.png" alt="" loading="lazy"><span>日本全家</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=meg-snow.com" alt="" loading="lazy"><span>雪印惠乳</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=tokyobanana.jp" alt="" loading="lazy"><span>Grapestone（东京香蕉）</span></div>
-            <div class="brand-item"><img class="logo-wide" src="assets/bondosirak-logo.svg" alt="" loading="lazy"><span>本便当</span></div>
-            <div class="brand-item"><img class="logo-wide" src="assets/hansot-logo.png" alt="" loading="lazy"><span>Hansot 便当</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=www.narita-airport.jp" alt="" loading="lazy"><span>成田国际机场</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=kamenoi-hotels.com" alt="" loading="lazy"><span>龟之井酒店</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=www.seiburailway.jp" alt="" loading="lazy"><span>西武铁道</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=www.csair.com" alt="" loading="lazy"><span>中国南方航空</span></div>
-            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=www.mi.com" alt="" loading="lazy"><span>小米</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/dji.com.png" alt="" loading="lazy"><span>DJI</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/visa.com.png" alt="" loading="lazy"><span>Visa</span></div>
+            <div class="brand-item"><img class="logo-wide" src="assets/brand-logos/JCB_logo.svg" alt="" loading="lazy"><span>JCB</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/unionpayintl.com.png" alt="" loading="lazy"><span>银联</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/kakaopay-icon.svg" alt="" loading="lazy"><span>Kakao Pay</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/insta360.com.png" alt="" loading="lazy"><span>Insta360</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/samsung.com.png" alt="" loading="lazy"><span>三星电子</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/hanatour.com.png" alt="" loading="lazy"><span>哈拿多乐</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/klook.com.png" alt="" loading="lazy"><span>客路</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/trip.com.png" alt="" loading="lazy"><span>携程</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/skyscanner.com.png" alt="" loading="lazy"><span>天巡</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/airbnb.com.png" alt="" loading="lazy"><span>爱彼迎</span></div>
+            <div class="brand-item"><img class="logo-wide" src="assets/brand-logos/USJLogo2024.png" alt="" loading="lazy"><span>日本环球影城</span></div>
+            <div class="brand-item"><img class="logo-wide" src="assets/brand-logos/AEON_logo.svg" alt="" loading="lazy"><span>永旺</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/donki.com.png" alt="" loading="lazy"><span>唐吉诃德</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/ppih.co.jp.png" alt="" loading="lazy"><span>PPIH</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/discovertokushima.net.ico" alt="" loading="lazy"><span>德岛旅游机构</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/seoul-logo.png" alt="首尔标志" loading="lazy"><span>首尔</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/myrealtrip.com.png" alt="" loading="lazy"><span>MyRealTrip</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/cathaypacific.com.png" alt="" loading="lazy"><span>国泰航空</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/flypeach.com.png" alt="" loading="lazy"><span>乐桃航空</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/tway-logo.png" alt="德威航空标志" loading="lazy"><span>德威航空（Trinity Air）</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/gu-global.com.png" alt="" loading="lazy"><span>GU</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/sk-telecom-logo.png" alt="" loading="lazy"><span>SK Telecom</span></div>
+            <div class="brand-item"><img class="logo-wide" src="assets/brand-logos/familymart-logo.png" alt="" loading="lazy"><span>日本全家</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/meg-snow.com.png" alt="" loading="lazy"><span>雪印惠乳</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/tokyobanana.jp.png" alt="" loading="lazy"><span>Grapestone（东京香蕉）</span></div>
+            <div class="brand-item"><img class="logo-wide" src="assets/brand-logos/bondosirak-logo.svg" alt="" loading="lazy"><span>本便当</span></div>
+            <div class="brand-item"><img class="logo-wide" src="assets/brand-logos/hansot-logo.png" alt="" loading="lazy"><span>Hansot 便当</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/www.narita-airport.jp.png" alt="" loading="lazy"><span>成田国际机场</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/kamenoi-hotels.com.ico" alt="" loading="lazy"><span>龟之井酒店</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/www.seiburailway.jp.png" alt="" loading="lazy"><span>西武铁道</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/www.csair.com.png" alt="" loading="lazy"><span>中国南方航空</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/www.mi.com.png" alt="" loading="lazy"><span>小米</span></div>
           </div>
         </div>
         <div class="stats-grid" aria-label="频道成果">
           <div class="stat-card">
-            <strong>118,000+</strong>
+            <strong>120,000+</strong>
             <span>Instagram 粉丝</span>
           </div>
           <div class="stat-card">
@@ -1361,7 +1229,7 @@
         </div>
         <div class="insight-grid">
           <article class="insight-card">
-            <strong>118,000+</strong>
+            <strong>120,000+</strong>
             <span>Instagram 粉丝</span>
           </article>
           <article class="insight-card">
@@ -1678,24 +1546,196 @@
   </div>
 
   <script>
-    const reactionCarousel = document.querySelector("[data-reaction-carousel]");
-    const reactionButtons = document.querySelectorAll("[data-reaction-scroll]");
+    (() => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const hero = document.querySelector(".hero");
+      const heroVisual = document.querySelector(".hero-visual");
+      const heroCopy = hero ? hero.querySelector(":scope > div:first-child") : null;
+      const root = document.documentElement;
 
-    reactionButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        if (!reactionCarousel) return;
+      /* 상단 메뉴 상태 · 스크롤 진행 바 · 5 패럴랙스 */
+      let ticking = false;
+      const onScroll = () => {
+        const y = window.scrollY;
+        const heroH = hero ? hero.offsetHeight : 0;
+        document.body.classList.toggle("is-scrolled", y > heroH - 90);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        root.style.setProperty("--progress", max > 0 ? (y / max).toFixed(4) : 0);
 
-        const card = reactionCarousel.querySelector(".reaction-card");
-        const gap = 14;
-        const distance = card ? card.getBoundingClientRect().width + gap : 300;
-        const direction = button.dataset.reactionScroll === "next" ? 1 : -1;
+        if (!reduce && hero && y < heroH) {
+          const strength = window.innerWidth > 560 ? 0.32 : 0.18;
+          if (heroVisual) heroVisual.style.transform = `translate3d(0, ${y * strength}px, 0)`;
+          if (heroCopy) {
+            heroCopy.style.transform = `translate3d(0, ${y * -0.12}px, 0)`;
+            heroCopy.style.opacity = String(Math.max(0, 1 - y / (heroH * 0.75)));
+          }
+        }
+        ticking = false;
+      };
+      window.addEventListener("scroll", () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+      }, { passive: true });
+      window.addEventListener("resize", onScroll);
+      onScroll();
 
-        reactionCarousel.scrollBy({
-          left: distance * direction,
-          behavior: "smooth"
+      /* 현재 섹션 메뉴 표시 */
+      const links = [...document.querySelectorAll(".nav-link")];
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((link) => link.classList.toggle("is-current", link.getAttribute("href") === `#${entry.target.id}`));
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      links.forEach((link) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (target) sectionObserver.observe(target);
+      });
+
+      /* 팔로워 반응 캐러셀 버튼 */
+      const reactionCarousel = document.querySelector("[data-reaction-carousel]");
+      document.querySelectorAll("[data-reaction-scroll]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (!reactionCarousel) return;
+          const card = reactionCarousel.querySelector(".reaction-card");
+          const distance = card ? card.getBoundingClientRect().width + 14 : 300;
+          const direction = button.dataset.reactionScroll === "next" ? 1 : -1;
+          reactionCarousel.scrollBy({ left: distance * direction, behavior: reduce ? "auto" : "smooth" });
         });
       });
-    });
+
+      if (reduce) return;
+
+      /* 2 마키: 브랜드 목록을 두 줄로 나눠 흐르게 (복제본은 보조기기에서 숨김) */
+      const cloud = document.querySelector(".brand-cloud");
+      if (cloud) {
+        const items = [...cloud.children];
+        const half = Math.ceil(items.length / 2);
+        const marquee = document.createElement("div");
+        marquee.className = "marquee";
+        [items.slice(0, half), items.slice(half)].forEach((group, index) => {
+          const row = document.createElement("div");
+          row.className = "marquee-row";
+          const track = document.createElement("div");
+          track.className = "marquee-track";
+          track.style.setProperty("--marquee-duration", `${group.length * 4.2 + index * 6}s`);
+          group.forEach((item) => track.appendChild(item));
+          group.forEach((item) => {
+            const clone = item.cloneNode(true);
+            clone.setAttribute("aria-hidden", "true");
+            track.appendChild(clone);
+          });
+          row.appendChild(track);
+          marquee.appendChild(row);
+        });
+        cloud.replaceWith(marquee);
+      }
+
+      /* 1 페이드 인 · 4 스태거 · 6 슬라이드 인 대상 지정 */
+      const mark = (selector, mode, stagger = true, columns = 0) => {
+        document.querySelectorAll(selector).forEach((el, index) => {
+          el.dataset.reveal = mode;
+          const i = columns ? index % columns : index;
+          if (stagger) el.style.setProperty("--i", i);
+        });
+      };
+
+      const wide = window.innerWidth > 920;
+      mark(".section-head > div", "up", false);
+      document.querySelectorAll(".section-head > p").forEach((el) => { el.dataset.reveal = "up"; el.style.setProperty("--i", 1); });
+      mark(".partner-list", "up", false);
+      mark(".stats-grid > *", "up");
+      mark(".insight-grid > *", "up");
+      mark("#about .intro-grid > *", "up");
+      mark("#fit .intro-grid > *", "up");
+      document.querySelectorAll(".audience-detail-card").forEach((el, i) => { el.dataset.reveal = wide ? (i ? "right" : "left") : "up"; });
+      mark(".funnel-card", "up");
+      mark(".performance-card", "up", true, wide ? 4 : 2);
+      mark(".reaction-card", "right");
+      mark(".offer-card", "up");
+      mark(".contact-panel", "zoom", false);
+      mark(".stats-grid, .insight-grid, .offer-grid, .funnel-grid", "line", false);
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.add("is-in");
+          const delay = (parseFloat(el.style.getPropertyValue("--i")) || 0) * 110 + 1000;
+          setTimeout(() => el.classList.add("is-done"), delay);
+          revealObserver.unobserve(el);
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+      document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver.observe(el));
+
+      /* 빠르게 넘겨서 관찰을 건너뛴 요소도 지나간 뒤에는 보이게 */
+      let pending = [...document.querySelectorAll("[data-reveal]")];
+      let sweepQueued = false;
+      const sweep = () => {
+        sweepQueued = false;
+        pending = pending.filter((el) => {
+          if (el.classList.contains("is-in")) return false;
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.9) {
+            el.classList.add("is-in");
+            setTimeout(() => el.classList.add("is-done"), 1000);
+            revealObserver.unobserve(el);
+            return false;
+          }
+          return true;
+        });
+        if (!pending.length) window.removeEventListener("scroll", queueSweep);
+      };
+      const queueSweep = () => { if (!sweepQueued) { sweepQueued = true; setTimeout(sweep, 120); } };
+      window.addEventListener("scroll", queueSweep, { passive: true });
+
+      /* 3 카운트업: 숫자가 0부터 목표값까지 올라감 */
+      const easeOut = (t) => 1 - Math.pow(1 - t, 4);
+      const counters = [...document.querySelectorAll(".stat-card strong, .insight-card strong, .metric b")]
+        .map((el) => {
+          const text = el.textContent.trim();
+          const match = text.match(/^([\d,]+(?:\.\d+)?)(\D*)$/);
+          if (!match) return null;
+          const raw = match[1];
+          return {
+            el,
+            text,
+            target: parseFloat(raw.replace(/,/g, "")),
+            decimals: (raw.split(".")[1] || "").length,
+            commas: raw.includes(","),
+            suffix: match[2]
+          };
+        })
+        .filter(Boolean);
+
+      const format = (c, value) => {
+        const fixed = value.toFixed(c.decimals);
+        const [int, dec] = fixed.split(".");
+        const withCommas = c.commas ? int.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : int;
+        return (dec ? `${withCommas}.${dec}` : withCommas) + c.suffix;
+      };
+
+      const countObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const c = counters.find((item) => item.el === entry.target);
+          countObserver.unobserve(entry.target);
+          if (!c) return;
+          const duration = 1800;
+          const start = performance.now();
+          const step = (now) => {
+            const t = Math.min(1, (now - start) / duration);
+            c.el.textContent = t < 1 ? format(c, c.target * easeOut(t)) : c.text;
+            if (t < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0.6 });
+
+      counters.forEach((c) => {
+        c.el.setAttribute("aria-label", c.text);
+        c.el.textContent = format(c, 0);
+        countObserver.observe(c.el);
+      });
+    })();
   </script>
 </body>
 </html>

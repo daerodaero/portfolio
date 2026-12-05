@@ -1638,6 +1638,26 @@
       }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
       document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver.observe(el));
 
+      /* 빠르게 넘겨서 관찰을 건너뛴 요소도 지나간 뒤에는 보이게 */
+      let pending = [...document.querySelectorAll("[data-reveal]")];
+      let sweepQueued = false;
+      const sweep = () => {
+        sweepQueued = false;
+        pending = pending.filter((el) => {
+          if (el.classList.contains("is-in")) return false;
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.9) {
+            el.classList.add("is-in");
+            setTimeout(() => el.classList.add("is-done"), 1000);
+            revealObserver.unobserve(el);
+            return false;
+          }
+          return true;
+        });
+        if (!pending.length) window.removeEventListener("scroll", queueSweep);
+      };
+      const queueSweep = () => { if (!sweepQueued) { sweepQueued = true; setTimeout(sweep, 120); } };
+      window.addEventListener("scroll", queueSweep, { passive: true });
+
       /* 3 카운트업: 숫자가 0부터 목표값까지 올라감 */
       const easeOut = (t) => 1 - Math.pow(1 - t, 4);
       const counters = [...document.querySelectorAll(".stat-card strong, .insight-card strong, .metric b")]
