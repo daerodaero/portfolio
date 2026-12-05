@@ -1,0 +1,155 @@
+  <style>
+    /* =========================================================
+       v5 · 모션 + 디테일
+       1 페이드 인 · 2 마키 · 3 카운트업 · 4 스태거 · 5 패럴랙스 · 6 슬라이드 인 · 7 이징
+       '동작 줄이기' 설정이면 모두 꺼지고 바로 보입니다.
+       ========================================================= */
+    :root {
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);   /* 7 이징: 빠르게 출발, 부드럽게 멈춤 */
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    /* 스크롤 진행 바 */
+    .topbar::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      width: 100%;
+      height: 2px;
+      background: var(--terra);
+      transform: scaleX(var(--progress, 0));
+      transform-origin: 0 50%;
+    }
+
+    /* 현재 보고 있는 섹션 메뉴 표시 */
+    .nav-link { position: relative; }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--terra);
+      transform: translateX(-50%) scale(0);
+      transition: transform 400ms var(--ease-out);
+    }
+
+    .nav-link.is-current { opacity: 1; }
+    .nav-link.is-current::after { transform: translateX(-50%) scale(1); }
+
+    /* 카드 호버: 살짝 떠오름 */
+    .stat-card, .insight-card, .info-card, .funnel-card, .offer-card, .audience-detail-card, .performance-card, .reaction-card {
+      transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out), opacity 900ms var(--ease-out);
+    }
+
+    @media (hover: hover) {
+      .stat-card:hover, .insight-card:hover, .offer-card:hover, .performance-card:hover, .reaction-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 2px 4px rgba(50, 34, 20, 0.05), 0 22px 44px rgba(50, 34, 20, 0.12);
+      }
+    }
+
+    /* 히어로 스크롤 안내 */
+    .hero::after {
+      content: "SCROLL";
+      position: absolute;
+      z-index: 2;
+      right: var(--gutter);
+      bottom: clamp(56px, 8vh, 88px);
+      padding-bottom: 54px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      writing-mode: vertical-rl;
+      background: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)) 50% 100% / 1px 44px no-repeat;
+    }
+
+    /* 2 마키: 협업 브랜드가 두 줄로 반대 방향으로 흐름 */
+    .marquee {
+      display: grid;
+      gap: 10px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    }
+
+    .marquee-row { overflow: hidden; }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee var(--marquee-duration, 70s) linear infinite;
+    }
+
+    .marquee-track > * { margin-right: 8px; flex: 0 0 auto; }
+    .marquee-row:nth-child(2) .marquee-track { animation-direction: reverse; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ---------- 첫 화면 등장 ---------- */
+    .js .hero-photo { animation: hero-zoom 2600ms var(--ease-out) both; }
+
+    @keyframes hero-zoom {
+      from { transform: scale(1.12); filter: brightness(0.7); }
+      to { transform: scale(1); filter: none; }
+    }
+
+    .js .hero > div:first-child > * {
+      animation: hero-rise 1100ms var(--ease-out) both;
+    }
+
+    .js .hero > div:first-child > :nth-child(1) { animation-delay: 300ms; }
+    .js .hero > div:first-child > :nth-child(2) { animation-delay: 420ms; }
+    .js .hero > div:first-child > :nth-child(3) { animation-delay: 560ms; }
+    .js .hero > div:first-child > :nth-child(4) { animation-delay: 680ms; }
+    .js .hero > div:first-child > :nth-child(5) { animation-delay: 800ms; }
+
+    @keyframes hero-rise {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .js .topbar .nav { animation: fade-in 1200ms var(--ease-out) 900ms both; }
+    .js .hero::after { animation: fade-in 1200ms var(--ease-out) 1400ms both; }
+
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+    /* 5 패럴랙스: 스크롤하면 사진이 더 느리게 움직임 (스크립트가 값 지정) */
+    .hero-visual { will-change: transform; }
+    .hero > div:first-child { will-change: transform, opacity; }
+
+    /* ---------- 1 페이드 인 · 4 스태거 · 6 슬라이드 인 ---------- */
+    .js [data-reveal] {
+      opacity: 0;
+      transform: translateY(36px);
+      transition:
+        opacity 1000ms var(--ease-out) calc(var(--i, 0) * 110ms),
+        transform 1000ms var(--ease-out) calc(var(--i, 0) * 110ms);
+    }
+
+    .js [data-reveal="left"] { transform: translateX(-56px); }
+    .js [data-reveal="right"] { transform: translateX(56px); }
+    .js [data-reveal="zoom"] { transform: scale(0.96); }
+
+    .js [data-reveal].is-in { opacity: 1; transform: none; }
+
+    /* 등장이 끝난 카드는 호버 전환만 빠르게 */
+    .js [data-reveal].is-done { transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out); }
+
+    @media (max-width: 560px) {
+      .hero::after { display: none; }
+      .marquee { gap: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+      .js .hero-photo, .js .hero > div:first-child > *, .js .topbar .nav { animation: none; }
+      .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+    }
+  </style>

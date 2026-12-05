@@ -1,0 +1,101 @@
+  <style>
+    /* ===== v6 · 라인형 카드: 박스를 걷어내고 선과 큰 숫자로 ===== */
+    .stats-grid, .insight-grid { gap: 0; }
+    .stat-card, .insight-card,
+    .stat-card:first-child, .insight-card:first-child {
+      padding: 22px 24px 8px 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink);
+    }
+    .stat-card + .stat-card, .insight-card + .insight-card { padding-left: 24px; border-left: 1px solid var(--line); }
+    .stat-card:first-child span, .insight-card:first-child span { color: var(--muted); }
+    .stat-card strong { font-size: clamp(44px, 5.6vw, 76px); margin-bottom: 14px; }
+    .insight-card strong { font-size: clamp(36px, 4.2vw, 58px); }
+    .stat-card:first-child strong, .insight-card:first-child strong { color: var(--terra); }
+
+    .intro-grid { counter-reset: note; gap: 0 32px; }
+    .info-card { counter-increment: note; padding: 20px 0 0; border: 0; border-top: 1px solid var(--ink); border-radius: 0; background: none; }
+    .info-card::before { content: counter(note, decimal-leading-zero); display: block; margin-bottom: 18px; color: var(--terra); font-size: 13px; font-weight: 800; letter-spacing: 0.08em; }
+    .info-card h3 { font-size: 20px; }
+
+    .audience-detail-grid { gap: 0 32px; }
+    .audience-detail-card { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+    .audience-detail-card h3 { padding-bottom: 12px; border-bottom: 2px solid var(--ink); color: var(--ink); }
+    .rank-list li { padding: 15px 0; font-size: 16px; }
+    .rank-list li:first-child { border-top: 0; }
+
+    .funnel-grid { gap: 0 24px; position: relative; }
+    .funnel-grid::before { content: ""; position: absolute; top: 18px; left: 18px; right: 18px; height: 1px; background: var(--ink); opacity: 0.25; transform-origin: 0 50%; }
+    .funnel-card { position: relative; padding: 0; border: 0; border-radius: 0; background: none; }
+    .funnel-step { position: relative; margin-bottom: 26px; box-shadow: 0 0 0 8px var(--bg); }
+
+    .performance-grid { gap: 40px 20px; }
+    .performance-card { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+    .performance-thumb { border-radius: 18px; box-shadow: 0 18px 40px rgba(50, 34, 20, 0.16); }
+    .performance-card > :not(.performance-thumb) { margin-left: 2px; margin-right: 2px; }
+    .performance-meta { border-top-color: var(--ink); }
+    .performance-actions .button { background: none; border-color: var(--ink); }
+
+    .reaction-card { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+    .reaction-shot { box-shadow: 0 14px 32px rgba(50, 34, 20, 0.12); }
+    .reaction-card p { padding: 0 2px; }
+
+    .offer-grid { gap: 0; }
+    .offer-card { padding: 26px 28px 8px 0; border-radius: 0; background: none; box-shadow: none; }
+    .offer-card + .offer-card { padding-left: 28px; border-left: 1px solid var(--line); }
+    .check-list { gap: 0; }
+    .check-list li { padding: 11px 0 11px 22px; border-radius: 0; background: none; border-top: 1px solid var(--line); position: relative; }
+    .check-list li::before { content: ""; position: absolute; left: 0; top: 50%; width: 10px; height: 2px; background: var(--terra); }
+
+    @media (max-width: 920px) {
+      .insight-card:nth-child(3) { padding-left: 0; border-left: 0; }
+      .insight-card:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .offer-card + .offer-card { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .funnel-grid::before { display: none; }
+    }
+    @media (max-width: 560px) {
+      .stats-grid { gap: 0; }
+      .stat-card, .stat-card:first-child { padding: 18px 12px 14px 0; border-radius: 0; }
+      .stat-card:first-child { padding-right: 0; border-bottom: 1px solid var(--line); }
+      .stat-card + .stat-card { padding-left: 14px; }
+      .stat-card:nth-child(2) { padding-left: 0; border-left: 0; }
+      .stat-card:first-child strong { font-size: 56px; }
+      .stat-card strong { font-size: 34px; }
+      .insight-card, .insight-card:first-child { padding: 18px 12px 14px 0; border-radius: 0; }
+      .insight-card + .insight-card { padding-left: 14px; }
+      .insight-card:nth-child(3) { padding-left: 0; }
+      .insight-card strong { font-size: 30px; }
+      .intro-grid { gap: 28px; }
+      .audience-detail-grid { gap: 28px; }
+      .audience-detail-card { padding: 0; border-radius: 0; }
+      .funnel-grid { gap: 0; }
+      .funnel-card { padding: 18px 0; border-radius: 0; border-top: 1px solid var(--line); }
+      .funnel-card:first-child { border-top: 0; }
+      .performance-grid { gap: 28px 12px; }
+      .performance-card { padding: 0; border-radius: 0; }
+      .performance-thumb { border-radius: 14px; }
+      .offer-card { padding: 22px 0 10px; border-radius: 0; }
+    }
+  </style>
+  <style>
+    /* ----- v6: 굵은 기준선 (스크롤하면 왼쪽에서 그어짐) ----- */
+    .stats-grid, .insight-grid, .offer-grid { position: relative; }
+    .stats-grid::before, .insight-grid::before, .offer-grid::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--ink); transform-origin: 0 50%;
+    }
+    .js [data-reveal="line"] { opacity: 1; transform: none; }
+    .js [data-reveal="line"]::before { transform: scaleX(0); transition: transform 1400ms var(--ease-out); }
+    .js .funnel-grid[data-reveal="line"]::before { transition-delay: 200ms; }
+    .js [data-reveal="line"].is-in::before { transform: scaleX(1); }
+
+    /* ----- v6: 박스가 없으니 카드 들림 대신 사진·숫자만 반응 ----- */
+    @media (hover: hover) {
+      .stat-card:hover, .insight-card:hover, .offer-card:hover, .performance-card:hover, .reaction-card:hover { transform: none; box-shadow: none; }
+      .performance-thumb, .reaction-shot { transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out); }
+      .performance-card:hover .performance-thumb, .reaction-card:hover .reaction-shot { transform: translateY(-6px); box-shadow: 0 28px 56px rgba(50, 34, 20, 0.22); }
+      .performance-card:hover .performance-thumb img { transform: none; }
+      .performance-actions .button:hover { background: var(--ink); color: #fff; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-reveal="line"]::before { transform: none; transition: none; }
+    }
+  </style>
