@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>대로와 나나 | 채널 포트폴리오</title>
+  <meta name="description" content="연차 아껴 가심비 여행하는 직장인 부부, 대로와 나나 채널 포트폴리오">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+  <style>
+    /* =========================================================
+       대로와 나나 · Travel Portfolio v4
+       A 사진 몰입형 첫 화면 + B 릴스 카드(9:16 전체 노출)
+       ========================================================= */
+    :root {
+      --bg: #f3ece2;
+      --bg-deep: #e9ddcd;
+      --paper: #fbf8f3;
+      --ink: #1f1a15;
+      --ink-2: #463c33;
+      --muted: #7d7064;
+      --line: rgba(60, 42, 26, 0.12);
+      --terra: #b65c3c;
+      --terra-ink: #9a4a2f;
+      --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      --wrap: min(1200px, calc(100% - 64px));
+      --gutter: max(32px, calc((100% - 1200px) / 2));
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --shadow: 0 1px 2px rgba(50, 34, 20, 0.04), 0 12px 32px rgba(50, 34, 20, 0.07);
+      font-family: var(--sans);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p { margin: 0; }
+    ::selection { background: rgba(182, 92, 60, 0.22); }
+
+    main { width: var(--wrap); margin: 0 auto; }
+
+    /* ---------- Buttons ---------- */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 24px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease), transform 220ms var(--ease);
+    }
+
+    .button:hover { transform: translateY(-1px); }
+
+    .button:focus-visible, .nav-link:focus-visible, .segmented a:focus-visible, .reaction-control:focus-visible {
+      outline: 2px solid var(--terra);
+      outline-offset: 3px;
+    }
+
+    .button.primary { background: var(--terra); color: #fff; }
+    .button.primary:hover { background: var(--terra-ink); }
+    .button.secondary { border-color: rgba(60, 42, 26, 0.2); background: transparent; color: var(--ink); }
+    .button.secondary:hover { border-color: var(--ink); background: var(--paper); }
+    .button.is-disabled { opacity: 0.6; pointer-events: none; }
+
+    /* ---------- Top bar: 사진 위에서는 투명, 스크롤하면 밝은 유리 ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 84px;
+      margin-bottom: -84px;
+      padding: 14px 0 0;
+      pointer-events: none;
+    }
+
+    .nav {
+      pointer-events: auto;
+      width: calc(100% - 2 * var(--gutter) + 24px);
+      min-height: 56px;
+      margin: 0 auto;
+      padding: 8px 8px 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: #fff;
+      transition: background 300ms var(--ease), color 300ms var(--ease), border-color 300ms var(--ease), box-shadow 300ms var(--ease);
+    }
+
+    .is-scrolled .nav {
+      color: var(--ink);
+      border-color: rgba(255, 255, 255, 0.75);
+      background: rgba(251, 248, 243, 0.78);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      backdrop-filter: blur(20px) saturate(170%);
+      box-shadow: 0 10px 30px rgba(50, 34, 20, 0.1);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      overflow: hidden;
+      border-radius: 50%;
+      background: #f2d8b8;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+    }
+
+    .brand-mark img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+    .nav-links { display: flex; align-items: center; gap: 2px; }
+
+    .nav-link {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0.88;
+      transition: background 200ms var(--ease), opacity 200ms var(--ease);
+    }
+
+    .nav-link:hover { opacity: 1; background: rgba(255, 255, 255, 0.16); }
+    .is-scrolled .nav-link:hover { background: rgba(60, 42, 26, 0.07); }
+
+    .toolbar { display: flex; }
+
+    .segmented {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      transition: background 300ms var(--ease), border-color 300ms var(--ease);
+    }
+
+    .is-scrolled .segmented { border-color: transparent; background: rgba(60, 42, 26, 0.07); }
+
+    .segmented a {
+      min-width: 42px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      opacity: 0.85;
+    }
+
+    .segmented a.is-active { opacity: 1; background: #fff; color: var(--ink); }
+    .is-scrolled .segmented a.is-active { background: var(--ink); color: #fff; }
+
+    /* ---------- Hero: 화면 가득 여행 사진 ---------- */
+    .hero {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      height: min(100vh, 920px);
+      min-height: 660px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      color: #fff;
+      background: #2a1f17;
+    }
+
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(20, 12, 6, 0.78) 0%, rgba(20, 12, 6, 0.42) 42%, rgba(20, 12, 6, 0) 72%),
+        linear-gradient(180deg, rgba(20, 12, 6, 0.4) 0%, rgba(20, 12, 6, 0) 22%, rgba(20, 12, 6, 0) 62%, rgba(20, 12, 6, 0.45) 100%);
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 55% 68%;
+    }
+
+    .hero > div:first-child {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      margin: 0 0 clamp(56px, 8vh, 88px) var(--gutter);
+    }
+
+    .eyebrow {
+      margin-bottom: 18px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      opacity: 0.85;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: clamp(64px, 8vw, 112px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+    }
+
+    .hero-copy {
+      margin-bottom: 14px;
+      font-size: clamp(18px, 1.8vw, 23px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subcopy {
+      max-width: 32em;
+      margin-bottom: 32px;
+      font-size: 16px;
+      line-height: 1.8;
+      opacity: 0.82;
+    }
+
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .hero .button.primary { background: #fff; color: var(--ink); }
+    .hero .button.primary:hover { background: var(--paper); }
+
+    .hero .button.secondary {
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero .button.secondary:hover { background: rgba(255, 255, 255, 0.26); border-color: rgba(255, 255, 255, 0.7); }
+
+    /* ---------- Sections ---------- */
+    section:not(.hero) {
+      padding: clamp(80px, 9vw, 120px) 0;
+      border-top: 1px solid var(--line);
+    }
+
+    #about { border-top: 0; padding-top: clamp(64px, 7vw, 96px); }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+      align-items: end;
+      gap: 20px 64px;
+      margin-bottom: clamp(36px, 4.5vw, 56px);
+    }
+
+    .section-label {
+      margin-bottom: 14px;
+      color: var(--terra);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+
+    h2 {
+      font-size: clamp(32px, 4vw, 50px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .section-head > p { color: var(--muted); font-size: 16px; line-height: 1.8; }
+
+    h3 { font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -0.025em; }
+
+    /* ---------- Brands ---------- */
+    .partner-list { margin-bottom: clamp(48px, 6vw, 72px); }
+
+    .partner-list-title {
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .brand-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .brand-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 6px 15px 6px 11px;
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(50, 34, 20, 0.05);
+    }
+
+    .brand-item img { width: 18px; height: 18px; object-fit: contain; border-radius: 4px; }
+    .brand-item img.logo-wide { width: 34px; }
+
+    /* ---------- Big numbers ---------- */
+    .stats-grid, .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: clamp(48px, 6vw, 72px);
+    }
+
+    .insight-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .stat-card, .insight-card {
+      padding: 26px 26px 24px;
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card:first-child, .insight-card:first-child { background: var(--terra); color: #fff; }
+    .stat-card:first-child span, .insight-card:first-child span { color: rgba(255, 255, 255, 0.78); }
+
+    .stat-card strong, .insight-card strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: clamp(34px, 3.8vw, 50px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      white-space: nowrap;
+    }
+
+    .insight-card strong { font-size: clamp(30px, 3.2vw, 44px); }
+
+    .stat-card span, .insight-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    /* ---------- Info notes ---------- */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      padding: 28px 26px;
+      border-radius: 24px;
+      background: rgba(251, 248, 243, 0.55);
+      border: 1px solid var(--line);
+    }
+
+    .info-card h3 { margin-bottom: 10px; }
+    .info-card p { color: var(--muted); font-size: 15px; line-height: 1.75; }
+
+    /* ---------- Audience detail ---------- */
+    .audience-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: clamp(48px, 6vw, 72px);
+    }
+
+    .audience-detail-card, .performance-card, .reaction-card, .offer-card {
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .audience-detail-card { padding: 26px 28px 16px; }
+
+    .audience-detail-card h3 { margin-bottom: 10px; font-size: 15px; color: var(--muted); }
+
+    .rank-list { margin: 0; padding: 0; list-style: none; }
+
+    .rank-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .rank-list li:first-child { border-top: 0; }
+    .rank-list b { font-weight: 800; }
+    .rank-list li:first-child b { color: var(--terra); }
+
+    /* ---------- Funnel ---------- */
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .funnel-card {
+      padding: 26px 24px;
+      border-radius: 24px;
+      background: rgba(251, 248, 243, 0.55);
+      border: 1px solid var(--line);
+    }
+
+    .funnel-step {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .funnel-card:last-child .funnel-step { background: var(--terra); }
+    .funnel-card h3 { margin-bottom: 8px; }
+    .funnel-card p { color: var(--muted); font-size: 15px; line-height: 1.75; }
+
+    /* ---------- Featured reels: 9:16 썸네일 전체 + 정보는 아래 ---------- */
+    .performance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .performance-card {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 10px 18px;
+    }
+
+    .performance-thumb {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      margin-bottom: 16px;
+      overflow: hidden;
+      border-radius: 16px;
+      background: var(--bg-deep);
+    }
+
+    .performance-thumb img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      transition: transform 500ms var(--ease);
+    }
+
+    .performance-card:hover .performance-thumb img { transform: scale(1.03); }
+
+    .performance-card > :not(.performance-thumb) { margin-left: 8px; margin-right: 8px; }
+
+    .tag {
+      align-self: flex-start;
+      margin-bottom: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(182, 92, 60, 0.1);
+      color: var(--terra-ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .performance-card h3 { margin-bottom: 14px; font-size: 16px; line-height: 1.4; }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .metric b {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    .metric:first-child b { color: var(--terra); }
+
+    .metric span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 600; }
+
+    .performance-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-bottom: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .performance-meta span { color: var(--ink-2); font-size: 12px; font-weight: 600; }
+
+    .performance-card p { color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+    .performance-actions { margin-top: auto; padding-top: 16px; }
+
+    .performance-actions .button {
+      width: 100%;
+      min-height: 42px;
+      font-size: 13px;
+      background: var(--bg);
+      border-color: transparent;
+    }
+
+    .performance-actions .button:hover { background: var(--ink); color: #fff; }
+
+    /* ---------- Follower reactions ---------- */
+    .reaction-carousel { position: relative; }
+
+    .reaction-grid {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 4px 2px 24px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .reaction-grid::-webkit-scrollbar { display: none; }
+
+    .reaction-card {
+      flex: 0 0 min(280px, 78vw);
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      padding: 10px 10px 18px;
+      scroll-snap-align: start;
+    }
+
+    .reaction-shot { overflow: hidden; border-radius: 16px; background: #fff; }
+    .reaction-shot img { width: 100%; height: auto; display: block; }
+    .reaction-card p { padding: 0 8px; font-size: 14px; font-weight: 650; line-height: 1.55; }
+
+    .reaction-controls {
+      position: absolute;
+      inset: 0 -20px 24px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .reaction-control {
+      pointer-events: auto;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font: inherit;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(30, 20, 12, 0.22);
+      transition: background 200ms var(--ease);
+    }
+
+    .reaction-control:hover { background: var(--terra); }
+
+    /* ---------- Offers ---------- */
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .offer-card { padding: 30px 28px 26px; }
+    .offer-card h3 { margin-bottom: 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.04em; }
+    .offer-card > p { margin-bottom: 20px; color: var(--muted); font-size: 15px; line-height: 1.75; }
+
+    .check-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+
+    .check-list li {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink-2);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ---------- Contact: 사진으로 마무리 ---------- */
+    section#contact { border-top: 0; padding-top: 0; }
+
+    .contact-panel {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 28px 48px;
+      padding: clamp(40px, 5vw, 64px);
+      border-radius: 32px;
+      background:
+        linear-gradient(90deg, rgba(20, 12, 6, 0.88) 0%, rgba(20, 12, 6, 0.62) 55%, rgba(20, 12, 6, 0.3) 100%),
+        url("../assets/daeronana-hero-enhanced-v4.jpg") 50% 40% / cover;
+      color: #fff;
+    }
+
+    .contact-panel h2 { max-width: 14em; margin-bottom: 14px; color: #fff; font-size: clamp(30px, 3.8vw, 48px); }
+    .contact-panel p { max-width: 34em; color: rgba(255, 255, 255, 0.78); font-size: 16px; line-height: 1.8; }
+
+    .contact-panel .button { min-height: 56px; padding: 0 28px; background: #fff; color: var(--ink); font-size: 16px; }
+    .contact-panel .button:hover { background: var(--paper); }
+
+    footer {
+      width: var(--wrap);
+      margin: 0 auto;
+      padding: 36px 0 52px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ---------- Tablet ---------- */
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .performance-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 920px) {
+      :root { --wrap: calc(100% - 40px); --gutter: 20px; }
+      .section-head { grid-template-columns: 1fr; align-items: start; }
+      .insight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .funnel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .performance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .offer-grid, .intro-grid { grid-template-columns: 1fr; }
+      .contact-panel { grid-template-columns: 1fr; align-items: start; }
+    }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 560px) {
+      :root { --wrap: calc(100% - 32px); --gutter: 16px; }
+
+      body { font-size: 15px; }
+
+      .topbar { height: 112px; margin-bottom: -112px; padding-top: 10px; }
+
+      .nav {
+        width: calc(100% - 20px);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "brand toolbar" "links links";
+        gap: 4px 8px;
+        padding: 6px 6px 4px 10px;
+        border-radius: 24px;
+      }
+
+      .brand { grid-area: brand; font-size: 15px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .toolbar { grid-area: toolbar; }
+      .segmented a { min-width: 34px; padding: 5px 7px; font-size: 11px; }
+
+      .nav-links { grid-area: links; display: flex; justify-content: space-between; }
+      .nav-link { padding: 6px 8px; font-size: 13px; }
+
+      .hero { height: min(92svh, 780px); min-height: 640px; }
+
+      .hero-visual::after {
+        background: linear-gradient(180deg, rgba(20, 12, 6, 0.5) 0%, rgba(20, 12, 6, 0) 20%, rgba(20, 12, 6, 0) 36%, rgba(20, 12, 6, 0.9) 78%);
+      }
+
+      .hero-photo { object-position: 52% 70%; }
+
+      .hero > div:first-child { margin: 0 16px 28px; }
+
+      .eyebrow { margin-bottom: 12px; font-size: 11px; }
+      h1 { margin-bottom: 12px; font-size: 56px; }
+      .hero-copy { margin-bottom: 10px; font-size: 17px; }
+      .hero-subcopy { margin-bottom: 22px; font-size: 14px; line-height: 1.7; }
+
+      .button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .button-row .button.primary { grid-column: 1 / -1; }
+
+      section:not(.hero) { padding: 64px 0; }
+      #about { padding-top: 48px; }
+
+      h2 { font-size: 30px; }
+      .section-head { gap: 14px; }
+      .section-head > p { font-size: 15px; }
+
+      .brand-item { min-height: 34px; padding: 5px 11px 5px 8px; font-size: 12px; }
+
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .stat-card:first-child { grid-column: 1 / -1; }
+      .stat-card, .insight-card { padding: 20px 18px; border-radius: 20px; }
+      .stat-card strong { font-size: 32px; }
+      .stat-card:first-child strong { font-size: 44px; }
+      .insight-grid { gap: 10px; }
+      .insight-card strong { font-size: 26px; }
+      .stat-card span, .insight-card span { font-size: 12px; }
+
+      .audience-detail-grid { grid-template-columns: 1fr; gap: 10px; }
+      .audience-detail-card { padding: 22px 22px 10px; border-radius: 20px; }
+
+      .funnel-grid { grid-template-columns: 1fr; gap: 10px; }
+      .funnel-card { display: grid; grid-template-columns: 36px 1fr; column-gap: 16px; padding: 20px; border-radius: 20px; }
+      .funnel-step { grid-row: 1 / span 2; margin: 0; }
+      .funnel-card h3 { margin: 6px 0 4px; }
+
+      .performance-grid { gap: 10px; }
+      .performance-card { padding: 6px 6px 14px; border-radius: 20px; }
+      .performance-thumb { margin-bottom: 12px; border-radius: 14px; }
+      .performance-card > :not(.performance-thumb) { margin-left: 6px; margin-right: 6px; }
+      .tag { font-size: 10px; padding: 3px 8px; }
+      .performance-card h3 { font-size: 14px; margin-bottom: 10px; }
+      .metric-row { gap: 4px; }
+      .metric b { font-size: 19px; }
+      .metric span { font-size: 11px; }
+      .performance-meta { gap: 2px 8px; padding-top: 10px; }
+      .performance-meta span { font-size: 11px; }
+      .performance-card p { font-size: 12px; line-height: 1.6; }
+      .performance-actions { padding-top: 12px; }
+      .performance-actions .button { min-height: 38px; font-size: 12px; }
+
+      .reaction-controls { inset: 0 -6px 24px; }
+      .reaction-control { width: 40px; height: 40px; font-size: 19px; }
+
+      .offer-card { padding: 24px 20px 20px; border-radius: 20px; }
+
+      .contact-panel {
+        padding: 32px 22px 22px;
+        border-radius: 26px;
+        background:
+          linear-gradient(180deg, rgba(20, 12, 6, 0.72) 0%, rgba(20, 12, 6, 0.92) 100%),
+          url("../assets/daeronana-hero-enhanced-v4.jpg") 50% 40% / cover;
+      }
+
+      .contact-panel .button { width: 100%; font-size: 15px; }
+
+      footer { flex-direction: column; font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="brand" href="#top" aria-label="대로와 나나 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="../assets/daeronana-logo.jpg" alt="">
+          </span>
+          <span>대로와 나나</span>
+        </a>
+        <div class="nav-links" aria-label="페이지 섹션">
+          <a class="nav-link" href="#about">소개</a>
+          <a class="nav-link" href="#contents">대표 콘텐츠</a>
+          <a class="nav-link" href="#trust">팔로워 반응</a>
+          <a class="nav-link" href="#contact">협업 문의</a>
+        </div>
+        <div class="toolbar">
+          <div class="segmented" aria-label="언어 선택">
+            <a class="is-active" href="daeronana_portfolio_ko_media_kit_v7.html" aria-current="page">KR</a>
+            <a href="daeronana_portfolio_en_media_kit_v7.html">EN</a>
+            <a href="daeronana_portfolio_jp_media_kit_v7.html">JP</a>
+            <a href="daeronana_portfolio_zh_media_kit_v7.html" lang="zh-Hans">中文</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">TRAVEL CREATOR PORTFOLIO</p>
+          <h1 id="hero-title">대로와 나나</h1>
+          <p class="hero-copy">연차 아껴 가심비 여행하는 직장인 부부</p>
+          <p class="hero-subcopy">
+            바쁜 일상 속에서도 현실적으로 떠날 수 있는 여행을 소개합니다.
+            합리적인 예산, 따뜻한 시선, 따라 하고 싶은 커플 여행 콘텐츠로
+            여행지와 브랜드의 이야기를 자연스럽게 전합니다.
+          </p>
+          <div class="button-row">
+            <a class="button primary" href="mailto:dleogh888@naver.com">협업 문의하기</a>
+            <a class="button secondary" href="https://www.instagram.com/daero._.nana/" target="_blank" rel="noreferrer">Instagram 보기</a>
+            <a class="button secondary" href="https://blog.naver.com/dleogh888" target="_blank" rel="noreferrer">Blog 보기</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="대로와 나나 대표 사진">
+          <img class="hero-photo" src="../assets/daeronana-hero-enhanced-v4.jpg" alt="오사카 도톤보리에서 포즈를 취한 대로와 나나" loading="eager">
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <div class="section-head">
+          <div>
+            <p class="section-label">ABOUT CHANNEL</p>
+            <h2 id="about-title">여행을 더 현실적으로, 더 따뜻하게.</h2>
+          </div>
+          <p>
+            대로와 나나는 연차와 예산을 아끼면서도 만족도 높은 여행을 찾는 사람들을 위한
+            여행 콘텐츠를 만듭니다. 커플 여행 릴스, 여행지 정보, 트랜지션 영상, 브랜드 캠페인을
+            친근한 톤으로 연결합니다.
+          </p>
+        </div>
+        <div class="partner-list" id="partners" aria-label="협업 브랜드 목록">
+          <p class="partner-list-title">주요 협업 브랜드</p>
+          <div class="brand-cloud">
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=dji.com" alt="" loading="lazy"><span>DJI</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=visa.com" alt="" loading="lazy"><span>Visa</span></div>
+            <div class="brand-item"><img class="logo-wide" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/JCB_logo.svg" alt="" loading="lazy"><span>JCB</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=unionpayintl.com" alt="" loading="lazy"><span>유니온페이</span></div>
+            <div class="brand-item"><img src="../assets/kakaopay-icon.svg" alt="" loading="lazy"><span>카카오페이</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=insta360.com" alt="" loading="lazy"><span>Insta360</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=samsung.com" alt="" loading="lazy"><span>삼성전자</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=hanatour.com" alt="" loading="lazy"><span>하나투어</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=klook.com" alt="" loading="lazy"><span>클룩</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=trip.com" alt="" loading="lazy"><span>트립닷컴</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=skyscanner.com" alt="" loading="lazy"><span>스카이스캐너</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=airbnb.com" alt="" loading="lazy"><span>에어비앤비</span></div>
+            <div class="brand-item"><img class="logo-wide" src="https://upload.wikimedia.org/wikipedia/en/5/54/USJLogo2024.png" alt="" loading="lazy"><span>유니버셜 스튜디오 재팬</span></div>
+            <div class="brand-item"><img class="logo-wide" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/AEON_logo.svg" alt="" loading="lazy"><span>Aeon</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=donki.com" alt="" loading="lazy"><span>돈키호테</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=ppih.co.jp" alt="" loading="lazy"><span>PPIH</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=discovertokushima.net" alt="" loading="lazy"><span>도쿠시마 관광청</span></div>
+            <div class="brand-item"><img src="../assets/seoul-logo.png" alt="서울특별시 로고" loading="lazy"><span>서울특별시</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=myrealtrip.com" alt="" loading="lazy"><span>마이리얼트립</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=cathaypacific.com" alt="" loading="lazy"><span>캐세이퍼시픽</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=flypeach.com" alt="" loading="lazy"><span>피치항공</span></div>
+            <div class="brand-item"><img src="../assets/tway-logo.png" alt="티웨이 로고" loading="lazy"><span>티웨이(트리니티항공)</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=gu-global.com" alt="" loading="lazy"><span>GU</span></div>
+            <div class="brand-item"><img src="../assets/sk-telecom-logo.png" alt="" loading="lazy"><span>SK텔레콤</span></div>
+            <div class="brand-item"><img class="logo-wide" src="../assets/familymart-logo.png" alt="" loading="lazy"><span>일본 패밀리마트</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=meg-snow.com" alt="" loading="lazy"><span>유키지루시 메그밀크</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=tokyobanana.jp" alt="" loading="lazy"><span>Grapestone (도쿄 바나나)</span></div>
+            <div class="brand-item"><img class="logo-wide" src="../assets/bondosirak-logo.svg" alt="" loading="lazy"><span>본도시락</span></div>
+            <div class="brand-item"><img class="logo-wide" src="../assets/hansot-logo.png" alt="" loading="lazy"><span>한솥</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=www.narita-airport.jp" alt="" loading="lazy"><span>나리타공항</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=kamenoi-hotels.com" alt="" loading="lazy"><span>카메노이 호텔</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=www.seiburailway.jp" alt="" loading="lazy"><span>세이부 철도</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=www.csair.com" alt="" loading="lazy"><span>중국남방항공</span></div>
+            <div class="brand-item"><img src="https://www.google.com/s2/favicons?sz=64&domain=www.mi.com" alt="" loading="lazy"><span>샤오미</span></div>
+          </div>
+        </div>
+        <div class="stats-grid" aria-label="채널 성과">
+          <div class="stat-card">
+            <strong>118,000+</strong>
+            <span>Instagram 팔로워</span>
+          </div>
+          <div class="stat-card">
+            <strong>23만+</strong>
+            <span>릴스 평균 조회수(최근 20개 평균)</span>
+          </div>
+          <div class="stat-card">
+            <strong>3,358만+</strong>
+            <span>최고 릴스 조회수</span>
+          </div>
+        </div>
+        <div class="intro-grid">
+          <article class="info-card">
+            <h3>가심비 여행</h3>
+            <p>무조건 저렴한 여행이 아니라, 시간과 비용 대비 만족도가 높은 여행 경험을 소개합니다.</p>
+          </article>
+          <article class="info-card">
+            <h3>커플 콘텐츠</h3>
+            <p>여행지의 분위기와 두 사람의 자연스러운 케미를 짧은 릴스에 담아냅니다.</p>
+          </article>
+          <article class="info-card">
+            <h3>브랜드 협업</h3>
+            <p>여행, 결제, 디바이스, 플랫폼, 관광청 캠페인에 맞는 다양한 콘텐츠를 제작합니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="fit" aria-labelledby="fit-title">
+        <div class="section-head">
+          <div>
+            <p class="section-label">AUDIENCE FIT</p>
+            <h2 id="fit-title">브랜드가 찾는 여행 준비 단계의 시청자.</h2>
+          </div>
+          <p>
+            대로와 나나의 콘텐츠는 단순한 여행 기록보다, 실제로 따라 하고 저장하며
+            다음 여행을 준비하는 사람들에게 닿는 정보형 숏폼을 지향합니다.
+          </p>
+        </div>
+        <div class="insight-grid">
+          <article class="insight-card">
+            <strong>118,000+</strong>
+            <span>Instagram 팔로워</span>
+          </article>
+          <article class="insight-card">
+            <strong>96%</strong>
+            <span>대한민국 팔로워 비율</span>
+          </article>
+          <article class="insight-card">
+            <strong>25-44</strong>
+            <span>핵심 연령대</span>
+          </article>
+          <article class="insight-card">
+            <strong>71% / 29%</strong>
+            <span>여성 / 남성 구성</span>
+          </article>
+        </div>
+        <div class="audience-detail-grid" aria-label="팔로워 지역 세부 정보">
+          <article class="audience-detail-card">
+            <h3>상위 국가</h3>
+            <ul class="rank-list">
+              <li><span>대한민국</span><b>96%</b></li>
+              <li><span>홍콩</span><b>1.1%</b></li>
+              <li><span>미국</span><b>0.6%</b></li>
+              <li><span>일본</span><b>0.4%</b></li>
+              <li><span>호주</span><b>0.3%</b></li>
+            </ul>
+          </article>
+          <article class="audience-detail-card">
+            <h3>상위 도시</h3>
+            <ul class="rank-list">
+              <li><span>서울특별시</span><b>18.9%</b></li>
+              <li><span>부산광역시</span><b>7%</b></li>
+              <li><span>인천광역시</span><b>5.7%</b></li>
+              <li><span>대구광역시</span><b>4.9%</b></li>
+              <li><span>대전광역시</span><b>2.9%</b></li>
+            </ul>
+          </article>
+        </div>
+        <div class="intro-grid">
+          <article class="info-card">
+            <h3>여행 구매 의향</h3>
+            <p>항공권, 숙소, 액티비티, 결제 수단, 여행 앱처럼 실제 여행 준비 과정에서 필요한 브랜드와 자연스럽게 만납니다.</p>
+          </article>
+          <article class="info-card">
+            <h3>저장형 콘텐츠</h3>
+            <p>여행 전 다시 꺼내 보는 팁, 동선, 촬영법, 비용 정보 중심으로 저장과 공유가 일어나는 콘텐츠를 만듭니다.</p>
+          </article>
+          <article class="info-card">
+            <h3>부부 크리에이터 신뢰감</h3>
+            <p>부부의 현실적인 여행 톤으로 브랜드 메시지를 과장 없이 전달합니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="conversion" aria-labelledby="conversion-title">
+        <div class="section-head">
+          <div>
+            <p class="section-label">CONVERSION STRATEGY</p>
+            <h2 id="conversion-title">노출에서 저장, 탐색, 문의까지.</h2>
+          </div>
+          <p>
+            참고 자료의 핵심은 조회수 자체보다 조회 이후의 행동입니다.
+            대로와 나나의 협업 콘텐츠도 릴스 도달, 저장과 공유, 블로그 상세 탐색,
+            브랜드 상세 탐색으로 이어지는 구조를 제안할 수 있습니다.
+          </p>
+        </div>
+        <div class="funnel-grid">
+          <article class="funnel-card">
+            <div class="funnel-step">1</div>
+            <h3>릴스 도달</h3>
+            <p>여행지의 분위기와 부부 케미를 숏폼 문법으로 전달해 첫 관심을 만듭니다.</p>
+          </article>
+          <article class="funnel-card">
+            <div class="funnel-step">2</div>
+            <h3>저장과 공유</h3>
+            <p>가격, 동선, 촬영법, 혜택처럼 다시 볼 이유가 있는 정보로 저장 행동을 유도합니다.</p>
+          </article>
+          <article class="funnel-card">
+            <div class="funnel-step">3</div>
+            <h3>블로그 상세 정보</h3>
+            <p>릴스에서 다 담기 어려운 일정, 예약 팁, 사용 후기를 블로그로 확장합니다.</p>
+          </article>
+          <article class="funnel-card">
+            <div class="funnel-step">4</div>
+            <h3>문의와 전환</h3>
+            <p>프로필, 스토리, 댓글, 링크를 통해 브랜드 페이지나 예약/구매 흐름으로 연결합니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contents" aria-labelledby="contents-title">
+        <div class="section-head">
+          <div>
+            <p class="section-label">FEATURED CONTENTS & RESULTS</p>
+            <h2 id="contents-title">조회수 상위 콘텐츠 & 성과</h2>
+          </div>
+          <p>
+            단순한 조회수뿐 아니라 공유, 저장, 댓글, 팔로우 유입까지 함께 확인할 수 있도록
+            성과가 큰 콘텐츠를 정리했습니다.
+          </p>
+        </div>
+        <div class="performance-grid">
+          <article class="performance-card">
+            <div class="performance-thumb has-image"><img src="../assets/thumbnail-osaka-budget-hotel.jpg" alt="오사카 가성비 숙소 예약하는 방법 콘텐츠 썸네일" loading="lazy"></div>
+            <span class="tag">브랜디드 콘텐츠</span>
+            <h3>오사카 가성비 숙소 예약하는 방법</h3>
+            <div class="metric-row">
+              <div class="metric"><b>927.8만</b><span>조회</span></div>
+              <div class="metric"><b>1,326</b><span>댓글</span></div>
+            </div>
+            <div class="performance-meta">
+              <span>좋아요 1.4만</span><span>공유 1.2만</span><span>저장 3,422</span>
+            </div>
+            <p>브랜디드 콘텐츠를 여행자가 바로 활용할 수 있는 정보형 소재로 풀어 높은 댓글과 공유 반응을 만든 사례입니다.</p>
+            <div class="performance-actions">
+              <a class="button secondary" href="https://www.instagram.com/reel/DOYU6Z5E5_U/" target="_blank" rel="noreferrer">콘텐츠 보기</a>
+            </div>
+          </article>
+          <article class="performance-card">
+            <div class="performance-thumb has-image"><img src="../assets/thumbnail-airplane-couple-reels.jpg" alt="비행기에서 꼭 찍어야 하는 커플 릴스 콘텐츠 썸네일" loading="lazy"></div>
+            <span class="tag">커플 여행 포맷</span>
+            <h3>비행기에서 꼭 찍어야 하는 커플 릴스</h3>
+            <div class="metric-row">
+              <div class="metric"><b>328.1만</b><span>조회</span></div>
+              <div class="metric"><b>4.8만</b><span>좋아요</span></div>
+            </div>
+            <div class="performance-meta">
+              <span>공유 2.9만</span><span>저장 1.7만</span><span>댓글 137</span>
+            </div>
+            <p>따라하기 쉽지만 와우 포인트가 있는 콘텐츠로 저장과 공유를 이끌어낸 확산형 콘텐츠입니다.</p>
+            <div class="performance-actions">
+              <a class="button secondary" href="https://www.instagram.com/reel/DPQy3BCE0Y3/" target="_blank" rel="noreferrer">콘텐츠 보기</a>
+            </div>
+          </article>
+          <article class="performance-card">
+            <div class="performance-thumb has-image"><img src="../assets/thumbnail-japan-travel-empathy.jpg" alt="일본여행 무조건 공감하는 3가지 콘텐츠 썸네일" loading="lazy"></div>
+            <span class="tag">브랜디드 콘텐츠</span>
+            <h3>일본여행 무조건 공감하는 3가지</h3>
+            <div class="metric-row">
+              <div class="metric"><b>290만</b><span>조회</span></div>
+              <div class="metric"><b>2,847</b><span>좋아요</span></div>
+            </div>
+            <div class="performance-meta">
+              <span>공유 581</span><span>저장 38</span><span>댓글 44</span>
+            </div>
+            <p>브랜디드 콘텐츠로 일본 여행자가 공감할 수 있는 상황을 제시하여 브랜드를 자연스럽게 노출한 사례입니다.</p>
+            <div class="performance-actions">
+              <a class="button secondary" href="https://www.instagram.com/reel/DWgnvPpgvWu/" target="_blank" rel="noreferrer">콘텐츠 보기</a>
+            </div>
+          </article>
+          <article class="performance-card">
+            <div class="performance-thumb has-image"><img src="../assets/thumbnail-hong-kong-no-money.jpg" alt="홍콩에서 한국인한테 노머니한 이유 1탄 콘텐츠 썸네일" loading="lazy"></div>
+            <span class="tag">해외 반응</span>
+            <h3>홍콩에서 한국인한테 "노머니"한 이유? 1탄</h3>
+            <div class="metric-row">
+              <div class="metric"><b>217.3만</b><span>조회</span></div>
+              <div class="metric"><b>3.8만</b><span>좋아요</span></div>
+            </div>
+            <div class="performance-meta">
+              <span>댓글 972</span><span>공유 6,874</span><span>저장 3,111</span>
+            </div>
+            <p>홍콩 타깃 콘텐츠로 홍콩 현지인 반응과 댓글 참여가 높았고, 홍콩 현지 SNS 채널에도 소개되었던 콘텐츠입니다.</p>
+            <div class="performance-actions">
+              <a class="button secondary" href="https://www.instagram.com/reel/DV0Q0feAkcs/" target="_blank" rel="noreferrer">콘텐츠 보기</a>
+            </div>
+          </article>
+          <article class="performance-card">
+            <div class="performance-thumb has-image"><img src="../assets/thumbnail-fukuoka-time-saving.jpg" alt="후쿠오카 여행 시간 낭비 안 하는 법 콘텐츠 썸네일" loading="lazy"></div>
+            <span class="tag">저장형 정보</span>
+            <h3>후쿠오카 여행 시간 낭비 안 하는 법</h3>
+            <div class="metric-row">
+              <div class="metric"><b>166.8만</b><span>조회</span></div>
+              <div class="metric"><b>3.4만</b><span>저장</span></div>
+            </div>
+            <div class="performance-meta">
+              <span>댓글 1.6만</span><span>공유 2.8만</span><span>팔로우 약 12,700명 유입</span>
+            </div>
+            <p>후쿠오카 여행 총정리본 공유로 공유, 저장, 댓글, 팔로우 전환이 강하게 발생한 사례입니다.</p>
+            <div class="performance-actions">
+              <a class="button secondary" href="https://www.instagram.com/reel/DGxoHbkT6_x/" target="_blank" rel="noreferrer">콘텐츠 보기</a>
+            </div>
+          </article>
+          <article class="performance-card">
+            <div class="performance-thumb has-image"><img src="../assets/thumbnail-obihiro-small-city.jpg" alt="일본 소도시 오비히로 여행 일정 소개 콘텐츠 썸네일" loading="lazy"></div>
+            <span class="tag">소도시 여행 일정</span>
+            <h3>일본 소도시 오비히로 여행 일정 소개</h3>
+            <div class="metric-row">
+              <div class="metric"><b>38.3만</b><span>조회</span></div>
+              <div class="metric"><b>7,006</b><span>저장</span></div>
+            </div>
+            <div class="performance-meta">
+              <span>좋아요 3,389</span><span>댓글 133</span><span>공유 7,121</span>
+            </div>
+            <p>예산과 휴가가 부족한 직장인들을 위해 가성비 여행을 즐길 수 있게 구체적인 일정을 소개해 저장과 공유를 이끌어낸 정보성 콘텐츠입니다.</p>
+            <div class="performance-actions">
+              <a class="button secondary" href="https://www.instagram.com/reel/DQg7Hl2E0eD/" target="_blank" rel="noreferrer">콘텐츠 보기</a>
+            </div>
+          </article>
+          <article class="performance-card">
+            <div class="performance-thumb has-image"><img src="../assets/thumbnail-husband-annoying.jpg" alt="남편이 짜증나게 할 때 콘텐츠 썸네일" loading="lazy"></div>
+            <span class="tag">콜라보레이션 콘텐츠</span>
+            <h3>남편이 짜증나게 할 때</h3>
+            <div class="metric-row">
+              <div class="metric"><b>3,358만</b><span>조회</span></div>
+              <div class="metric"><b>75.8만</b><span>좋아요</span></div>
+            </div>
+            <div class="performance-meta">
+              <span>공유 72.9만</span><span>저장 9.3만</span><span>댓글 4,066</span><span>리포스트 1.7만</span>
+            </div>
+            <p>부계정 콜라보레이션 콘텐츠로 높은 공유량과 대중적인 확산력이 확인된 여행 숏폼 사례입니다.</p>
+            <div class="performance-actions">
+              <a class="button secondary" href="https://www.instagram.com/reel/DaiNxsVzTGv/" target="_blank" rel="noreferrer">콘텐츠 보기</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="trust" aria-labelledby="trust-title">
+        <div class="section-head">
+          <div>
+            <p class="section-label">FOLLOWER TRUST</p>
+            <h2 id="trust-title">여행을 준비하는 팔로워들의 실제 반응</h2>
+          </div>
+          <p>
+            대로와 나나의 여행 정보는 단순 조회에서 끝나지 않고, 저장과 일정 참고, 자료 전송으로
+            팔로워의 감사 메시지로 이어집니다.
+          </p>
+        </div>
+        <div class="reaction-carousel">
+          <div class="reaction-controls" aria-label="팔로워 반응 이미지 이동">
+            <button class="reaction-control" type="button" data-reaction-scroll="prev" aria-label="이전 DM 보기">‹</button>
+            <button class="reaction-control" type="button" data-reaction-scroll="next" aria-label="다음 DM 보기">›</button>
+          </div>
+          <div class="reaction-grid" data-reaction-carousel>
+            <article class="reaction-card">
+              <div class="reaction-shot"><img src="../assets/dm-reaction-01.jpg" alt="팔로워가 채널을 응원한다고 전한 DM 캡처" loading="lazy"></div>
+              <p>채널을 꾸준히 보고 응원한다는 팔로워 반응</p>
+            </article>
+            <article class="reaction-card">
+              <div class="reaction-shot"><img src="../assets/dm-reaction-02.jpg" alt="지도 링크와 할인 정보를 보고 방문 의사를 전한 DM 캡처" loading="lazy"></div>
+              <p>공유한 지도와 정보가 실제 방문 의사로 이어진 사례</p>
+            </article>
+            <article class="reaction-card">
+              <div class="reaction-shot"><img src="../assets/dm-reaction-03.jpg" alt="오사카 여행 전 정보를 받고 감사 인사를 전한 DM 캡처" loading="lazy"></div>
+              <p>여행 전 자료 확인과 일정 준비에 도움을 받은 반응</p>
+            </article>
+            <article class="reaction-card">
+              <div class="reaction-shot"><img src="../assets/dm-reaction-04.jpg" alt="여행 준비 자료를 확인하고 감사 인사를 전한 DM 캡처" loading="lazy"></div>
+              <p>콘텐츠 저장 후 숙소와 여행 준비를 이어간 사례</p>
+            </article>
+            <article class="reaction-card">
+              <div class="reaction-shot"><img src="../assets/dm-reaction-05.jpg" alt="오사카 여행 준비에 블로그가 도움이 됐다는 팔로워 DM" loading="lazy"></div>
+              <p>오사카 여행 준비에 도움이 됐다는 블로그 후기</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="offers" aria-labelledby="offers-title">
+        <div class="section-head">
+          <div>
+            <p class="section-label">COLLABORATION MENU</p>
+            <h2 id="offers-title">협업 가능한 콘텐츠 형태</h2>
+          </div>
+          <p>
+            대로와 나나는 여행자의 실제 준비 과정에 자연스럽게 들어가는 콘텐츠를 제안합니다.
+            브랜드 목적에 따라 도달형, 저장형, 전환형 콘텐츠로 나눠 설계할 수 있습니다.
+          </p>
+        </div>
+        <div class="offer-grid">
+          <article class="offer-card">
+            <h3>릴스 캠페인</h3>
+            <p>여행지, 브랜드, 제품의 첫 인상을 숏폼으로 빠르게 전달합니다.</p>
+            <ul class="check-list">
+              <li>커플 여행 릴스</li>
+              <li>트랜지션 영상</li>
+              <li>제품/서비스 자연 노출</li>
+            </ul>
+          </article>
+          <article class="offer-card">
+            <h3>정보형 콘텐츠</h3>
+            <p>저장과 공유가 일어나는 여행 팁 형태로 브랜드 메시지를 남깁니다.</p>
+            <ul class="check-list">
+              <li>가성비/가심비 여행 팁</li>
+              <li>숙소, 항공, 투어 추천</li>
+              <li>혜택/예약 정보 안내</li>
+            </ul>
+          </article>
+          <article class="offer-card">
+            <h3>블로그 연계</h3>
+            <p>릴스에서 생긴 관심을 자세한 후기와 검색 가능한 정보로 확장합니다.</p>
+            <ul class="check-list">
+              <li>네이버 블로그 리뷰</li>
+              <li>여행 일정형 가이드</li>
+              <li>브랜드 페이지 연결</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="contact-panel">
+          <div>
+            <h2 id="contact-title">브랜드와 여행자의 접점을 따뜻하게 만듭니다.</h2>
+            <p>
+              브랜드 협업, 여행 캠페인, 릴스 제작, 여행지 홍보 문의를 기다립니다.
+              대로와 나나의 톤에 맞춰 자연스럽고 신뢰감 있는 콘텐츠로 제안드립니다.
+            </p>
+          </div>
+          <a class="button" href="mailto:dleogh888@naver.com">dleogh888@naver.com</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Travel Creator Portfolio · daero._.nana</span>
+      <span>Portfolio ver.7</span>
+      <span>Contact · dleogh888@naver.com</span>
+      <span>Copyright 2026 daero._.nana. All Rights Reserved.</span>
+    </footer>
+  </div>
+
+  <script>
+    const reactionCarousel = document.querySelector("[data-reaction-carousel]");
+    const reactionButtons = document.querySelectorAll("[data-reaction-scroll]");
+
+    reactionButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!reactionCarousel) return;
+
+        const card = reactionCarousel.querySelector(".reaction-card");
+        const gap = 14;
+        const distance = card ? card.getBoundingClientRect().width + gap : 300;
+        const direction = button.dataset.reactionScroll === "next" ? 1 : -1;
+
+        reactionCarousel.scrollBy({
+          left: distance * direction,
+          behavior: "smooth"
+        });
+      });
+    });
+  </script>
+  <script>
+    (() => {
+      const hero = document.querySelector(".hero");
+      const update = () => document.body.classList.toggle("is-scrolled", window.scrollY > (hero ? hero.offsetHeight - 90 : 10));
+      update();
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+    })();
+  </script>
+</body>
+</html>
