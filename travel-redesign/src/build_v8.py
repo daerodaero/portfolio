@@ -44,6 +44,7 @@ FIX={
 }
 AI_URL='https://daeronana.com/portfolio-ai/'
 AIL={'ko':'AI 포트폴리오','en':'AI Portfolio','ja':'AIポートフォリオ','zh-Hans':'AI 作品集'}
+SIZE=['삼성전자','Aeon','Visa','샤오미','중국남방항공','유니온페이','SK텔레콤','PPIH','돈키호테','캐세이퍼시픽','에어비앤비','트립닷컴','서울특별시','일본 패밀리마트','JCB','GU','DJI','유니버셜 스튜디오 재팬','홍콩관광청','유키지루시 메그밀크','세이부 철도','카카오페이','로토제약','스카이스캐너','나리타공항','KT M모바일','하나투어','Insta360','클룩','티웨이(트리니티항공)','피치항공','마이리얼트립','KITTE 하카타','캐널시티 하카타','제리아신약','Grapestone (도쿄 바나나)','후쿠오카 타워','본도시락','한솥','루루룬','카메노이 호텔','순천시','도쿠시마 관광청','브랜든','JT 브리더']
 def extra(o, lang):
     o,n=re.subn(r'(<a class="nav-link" href="#contact">[^<]*</a>)',lambda m: m.group(1)+f'\n          <a class="nav-ai" href="{AI_URL}" target="_blank" rel="noreferrer" aria-label="{AIL[lang]}"><span class="nav-ai-full">{AIL[lang]}</span><span class="nav-ai-short" aria-hidden="true">AI</span></a>',o); assert n==1
     logos=ns['logos']; i=LI[lang]
@@ -62,6 +63,14 @@ def extra(o, lang):
     o=o[:m.end(1)].rstrip('\n')+block+'\n'+o[m.start(2):]
     if lang in ('en','zh-Hans'):
         o,n=re.subn(r'<h1 id="hero-title">',r'<h1 id="hero-title" class="hero-name-latin">',o); assert n==1
+    # 브랜드: 움직임 없이 전부 보이게, 회사 규모가 큰 순서로
+    import csv
+    KO=[r['브랜드'] for r in csv.DictReader(open(R+'assets/brand-logos/index.tsv',encoding='utf-8'),delimiter='\t')]
+    m=re.search(r'<div class="brand-cloud">(.*?)(\n\s*</div>\n\s*</div>)',o,re.S); assert m
+    its=re.findall(r'<div class="brand-item">.*?</span></div>',m.group(1)); assert len(its)==len(KO)==len(SIZE)
+    assert sorted(SIZE)==sorted(KO)
+    body=''.join('\n            '+its[KO.index(n)] for n in SIZE)
+    o=o[:m.start()]+'<div class="brand-cloud brand-static">'+body+m.group(2)+o[m.end():]
     for pat,rep in FIX[lang]:
         o,n=re.subn(pat,rep,o); assert n==1,(lang,pat[:30])
     return o

@@ -85,7 +85,7 @@
       if (reduce) return;
 
       /* 2 마키: 브랜드 목록을 두 줄로 나눠 흐르게 (복제본은 보조기기에서 숨김) */
-      const cloud = document.querySelector(".brand-cloud");
+      const cloud = document.querySelector(".brand-cloud:not(.brand-static)");
       if (cloud) {
         const items = [...cloud.children];
         const half = Math.ceil(items.length / 2);

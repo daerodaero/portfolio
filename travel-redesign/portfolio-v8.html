@@ -1288,6 +1288,20 @@
     @media (max-width: 560px) { .hero h1.hero-name-latin { font-size: 48px; } }
     @media (max-width: 350px) { .hero h1.hero-name-latin { font-size: 42px; } }
   </style>
+  <style>
+    /* ----- v8: 협업 브랜드 고정 목록(움직임 없음, 큰 회사부터) ----- */
+    .brand-static { gap: 6px; }
+    .brand-static .brand-item { min-height: 34px; padding: 5px 12px 5px 8px; gap: 6px; font-size: 12.5px; }
+    .brand-static .brand-item img { width: 16px; height: 16px; }
+    .brand-static .brand-item img.logo-wide { width: 30px; }
+    .brand-static .brand-initial { width: 16px; height: 16px; flex-basis: 16px; }
+    @media (max-width: 560px) {
+      .brand-static { gap: 5px; }
+      .brand-static .brand-item { min-height: 30px; padding: 4px 10px 4px 7px; gap: 5px; font-size: 11.5px; }
+      .brand-static .brand-item img { width: 14px; height: 14px; }
+      .brand-static .brand-item img.logo-wide { width: 26px; }
+    }
+  </style>
   <script>if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -1354,52 +1368,52 @@
         </div>
         <div class="partner-list" id="partners" aria-label="협업 브랜드 목록">
           <p class="partner-list-title">주요 협업 브랜드</p>
-          <div class="brand-cloud">
-            <div class="brand-item"><img src="../assets/brand-logos/dji.com.png" alt="" loading="lazy"><span>DJI</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/visa.com.png" alt="" loading="lazy"><span>Visa</span></div>
-            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/JCB_logo.svg" alt="" loading="lazy"><span>JCB</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/unionpayintl.com.png" alt="" loading="lazy"><span>유니온페이</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/kakaopay-icon.svg" alt="" loading="lazy"><span>카카오페이</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/insta360.com.png" alt="" loading="lazy"><span>Insta360</span></div>
+          <div class="brand-cloud brand-static">
             <div class="brand-item"><img src="../assets/brand-logos/samsung.com.png" alt="" loading="lazy"><span>삼성전자</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/hanatour.com.png" alt="" loading="lazy"><span>하나투어</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/klook.com.png" alt="" loading="lazy"><span>클룩</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/trip.com.png" alt="" loading="lazy"><span>트립닷컴</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/skyscanner.com.png" alt="" loading="lazy"><span>스카이스캐너</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/airbnb.com.png" alt="" loading="lazy"><span>에어비앤비</span></div>
-            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/USJLogo2024.png" alt="" loading="lazy"><span>유니버셜 스튜디오 재팬</span></div>
             <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/AEON_logo.svg" alt="" loading="lazy"><span>Aeon</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/donki.com.png" alt="" loading="lazy"><span>돈키호테</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/ppih.co.jp.png" alt="" loading="lazy"><span>PPIH</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/discovertokushima.net.ico" alt="" loading="lazy"><span>도쿠시마 관광청</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/seoul-logo.png" alt="서울특별시 로고" loading="lazy"><span>서울특별시</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/myrealtrip.com.png" alt="" loading="lazy"><span>마이리얼트립</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/cathaypacific.com.png" alt="" loading="lazy"><span>캐세이퍼시픽</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/flypeach.com.png" alt="" loading="lazy"><span>피치항공</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/tway-logo.png" alt="티웨이 로고" loading="lazy"><span>티웨이(트리니티항공)</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/gu-global.com.png" alt="" loading="lazy"><span>GU</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/sk-telecom-logo.png" alt="" loading="lazy"><span>SK텔레콤</span></div>
-            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/familymart-logo.png" alt="" loading="lazy"><span>일본 패밀리마트</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/meg-snow.com.png" alt="" loading="lazy"><span>유키지루시 메그밀크</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/tokyobanana.jp.png" alt="" loading="lazy"><span>Grapestone (도쿄 바나나)</span></div>
-            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/bondosirak-logo.svg" alt="" loading="lazy"><span>본도시락</span></div>
-            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/hansot-logo.png" alt="" loading="lazy"><span>한솥</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/www.narita-airport.jp.png" alt="" loading="lazy"><span>나리타공항</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/kamenoi-hotels.com.ico" alt="" loading="lazy"><span>카메노이 호텔</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/www.seiburailway.jp.png" alt="" loading="lazy"><span>세이부 철도</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/www.csair.com.png" alt="" loading="lazy"><span>중국남방항공</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/visa.com.png" alt="" loading="lazy"><span>Visa</span></div>
             <div class="brand-item"><img src="../assets/brand-logos/www.mi.com.png" alt="" loading="lazy"><span>샤오미</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/suncheon.go.kr.png" alt="" loading="lazy"><span>순천시</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/www.csair.com.png" alt="" loading="lazy"><span>중국남방항공</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/unionpayintl.com.png" alt="" loading="lazy"><span>유니온페이</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/sk-telecom-logo.png" alt="" loading="lazy"><span>SK텔레콤</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/ppih.co.jp.png" alt="" loading="lazy"><span>PPIH</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/donki.com.png" alt="" loading="lazy"><span>돈키호테</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/cathaypacific.com.png" alt="" loading="lazy"><span>캐세이퍼시픽</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/airbnb.com.png" alt="" loading="lazy"><span>에어비앤비</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/trip.com.png" alt="" loading="lazy"><span>트립닷컴</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/seoul-logo.png" alt="서울특별시 로고" loading="lazy"><span>서울특별시</span></div>
+            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/familymart-logo.png" alt="" loading="lazy"><span>일본 패밀리마트</span></div>
+            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/JCB_logo.svg" alt="" loading="lazy"><span>JCB</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/gu-global.com.png" alt="" loading="lazy"><span>GU</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/dji.com.png" alt="" loading="lazy"><span>DJI</span></div>
+            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/USJLogo2024.png" alt="" loading="lazy"><span>유니버셜 스튜디오 재팬</span></div>
             <div class="brand-item"><img src="../assets/brand-logos/discoverhongkong.com.png" alt="" loading="lazy"><span>홍콩관광청</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/fukuokatower.co.jp.png" alt="" loading="lazy"><span>후쿠오카 타워</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/meg-snow.com.png" alt="" loading="lazy"><span>유키지루시 메그밀크</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/www.seiburailway.jp.png" alt="" loading="lazy"><span>세이부 철도</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/kakaopay-icon.svg" alt="" loading="lazy"><span>카카오페이</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/rohto.co.jp.png" alt="" loading="lazy"><span>로토제약</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/skyscanner.com.png" alt="" loading="lazy"><span>스카이스캐너</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/www.narita-airport.jp.png" alt="" loading="lazy"><span>나리타공항</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/ktmmobile.com.png" alt="" loading="lazy"><span>KT M모바일</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/hanatour.com.png" alt="" loading="lazy"><span>하나투어</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/insta360.com.png" alt="" loading="lazy"><span>Insta360</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/klook.com.png" alt="" loading="lazy"><span>클룩</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/tway-logo.png" alt="티웨이 로고" loading="lazy"><span>티웨이(트리니티항공)</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/flypeach.com.png" alt="" loading="lazy"><span>피치항공</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/myrealtrip.com.png" alt="" loading="lazy"><span>마이리얼트립</span></div>
             <div class="brand-item"><img src="../assets/brand-logos/kitte.jp.png" alt="" loading="lazy"><span>KITTE 하카타</span></div>
             <div class="brand-item"><img src="../assets/brand-logos/canalcity.co.jp.png" alt="" loading="lazy"><span>캐널시티 하카타</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/rohto.co.jp.png" alt="" loading="lazy"><span>로토제약</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/lululun.com.png" alt="" loading="lazy"><span>루루룬</span></div>
             <div class="brand-item"><img src="../assets/brand-logos/zeria.co.jp.png" alt="" loading="lazy"><span>제리아신약</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/tokyobanana.jp.png" alt="" loading="lazy"><span>Grapestone (도쿄 바나나)</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/fukuokatower.co.jp.png" alt="" loading="lazy"><span>후쿠오카 타워</span></div>
+            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/bondosirak-logo.svg" alt="" loading="lazy"><span>본도시락</span></div>
+            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/hansot-logo.png" alt="" loading="lazy"><span>한솥</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/lululun.com.png" alt="" loading="lazy"><span>루루룬</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/kamenoi-hotels.com.ico" alt="" loading="lazy"><span>카메노이 호텔</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/suncheon.go.kr.png" alt="" loading="lazy"><span>순천시</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/discovertokushima.net.ico" alt="" loading="lazy"><span>도쿠시마 관광청</span></div>
             <div class="brand-item"><img src="../assets/brand-logos/branden.shop.png" alt="" loading="lazy"><span>브랜든</span></div>
             <div class="brand-item"><img src="../assets/brand-logos/official-breather.com.png" alt="" loading="lazy"><span>JT 브리더</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/ktmmobile.com.png" alt="" loading="lazy"><span>KT M모바일</span></div>
           </div>
         </div>
         <div class="stats-grid" aria-label="채널 성과">
@@ -1865,7 +1879,7 @@
       if (reduce) return;
 
       /* 2 마키: 브랜드 목록을 두 줄로 나눠 흐르게 (복제본은 보조기기에서 숨김) */
-      const cloud = document.querySelector(".brand-cloud");
+      const cloud = document.querySelector(".brand-cloud:not(.brand-static)");
       if (cloud) {
         const items = [...cloud.children];
         const half = Math.ceil(items.length / 2);
