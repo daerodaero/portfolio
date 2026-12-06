@@ -1225,6 +1225,70 @@
       .contact-panel .copy-email { font-size: 16px; }
     }
   </style>
+  <style>
+    /* ----- v8: 로고 준비 전 브랜드 이니셜 ----- */
+    .brand-initial {
+      width: 18px; height: 18px; flex: 0 0 18px;
+      display: grid; place-items: center;
+      border-radius: 5px;
+      background: var(--ink); color: #fff;
+      font-size: 10px; font-weight: 800; line-height: 1;
+    }
+    @media (max-width: 560px) { .brand-initial { width: 16px; height: 16px; flex-basis: 16px; font-size: 9px; } }
+
+    /* ----- v8: 부계정 소개 ----- */
+    .sub-channel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px 40px;
+      margin-top: clamp(40px, 5vw, 64px);
+      padding-top: 24px;
+      border-top: 2px solid var(--ink);
+    }
+    .sub-channel-label { margin-bottom: 10px; color: var(--terra); font-size: 12px; font-weight: 700; letter-spacing: 0.2em; }
+    .sub-channel h3 { margin-bottom: 8px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -0.03em; }
+    .sub-channel h3 span { margin-left: 8px; color: var(--muted); font-size: 0.62em; font-weight: 600; letter-spacing: 0; }
+    .sub-channel p:not(.sub-channel-label) { max-width: 46em; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .sub-channel .button { min-height: 48px; }
+    .sub-channel .button::after { content: "↗"; font-size: 14px; }
+    @media (max-width: 560px) {
+      .sub-channel { grid-template-columns: 1fr; }
+      .sub-channel h3 span { display: block; margin: 4px 0 0; font-size: 14px; }
+      .sub-channel .button { width: 100%; }
+    }
+  </style>
+  <style>
+    /* ----- v8: 메뉴의 AI 포트폴리오 버튼 ----- */
+    @media (max-width: 380px) { .nav-links .nav-link { padding-left: 5px; padding-right: 5px; } .nav-links .nav-ai { padding: 4px 7px; } }
+    @media (max-width: 350px) { .nav-links .nav-link { padding-left: 3px; padding-right: 3px; font-size: 11.5px; }
+      html[lang="en"] .nav-links .nav-link, html[lang="ja"] .nav-links .nav-link { padding-left: 2px; padding-right: 2px; font-size: 10.5px; letter-spacing: -0.03em; }
+      .nav-links .nav-ai { margin-left: 0; padding: 3px 6px; font-size: 11px; } }
+    .nav-ai {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-left: 6px; padding: 7px 14px;
+      border: 1.5px solid var(--terra); border-radius: 999px;
+      color: var(--terra); font-size: 14px; font-weight: 700; white-space: nowrap;
+      transition: background 200ms ease, color 200ms ease;
+    }
+    .nav-ai::after { content: "↗"; font-size: 0.9em; }
+    .nav-ai:hover { background: var(--terra); color: #fff; }
+    .nav-ai:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+    .nav-ai-short { display: none; }
+    @media (max-width: 560px) {
+      .nav-ai { margin-left: 2px; padding: 4px 9px; font-size: 12px; }
+      .nav-ai-full { display: none; }
+      .nav-ai-short { display: inline; }
+      .nav-links .nav-link { white-space: nowrap; }
+      html[lang="en"] .nav-link { padding: 6px 4px; font-size: 12px; letter-spacing: -0.01em; }
+    }
+  </style>
+  <style>
+    /* ----- v8: 영문 이름 제목은 언어 설정과 상관없이 한 줄 ----- */
+    .hero h1.hero-name-latin { font-size: clamp(56px, 6vw, 88px); letter-spacing: -0.04em; white-space: nowrap; }
+    @media (max-width: 560px) { .hero h1.hero-name-latin { font-size: 48px; } }
+    @media (max-width: 350px) { .hero h1.hero-name-latin { font-size: 42px; } }
+  </style>
   <script>if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -1242,6 +1306,7 @@
           <a class="nav-link" href="#contents">代表作品</a>
           <a class="nav-link" href="#trust">粉丝反馈</a>
           <a class="nav-link" href="#contact">合作联系</a>
+          <a class="nav-ai" href="https://daeronana.com/portfolio-ai/" target="_blank" rel="noreferrer" aria-label="AI 作品集"><span class="nav-ai-full">AI 作品集</span><span class="nav-ai-short" aria-hidden="true">AI</span></a>
         </div>
         <div class="toolbar">
           <div class="segmented" aria-label="语言选择">
@@ -1258,7 +1323,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div>
           <p class="eyebrow">旅行创作者作品集</p>
-          <h1 id="hero-title">Daero & Nana</h1>
+          <h1 id="hero-title" class="hero-name-latin">Daero & Nana</h1>
           <p class="hero-copy">利用有限假期，探索值得的旅行体验</p>
           <p class="hero-subcopy">
             我们分享忙碌生活中也能实现的旅行。以合理的预算、温暖的视角和让人想跟着出发的夫妻旅行内容，自然传递目的地与品牌的故事。
@@ -1321,6 +1386,17 @@
             <div class="brand-item"><img src="assets/brand-logos/www.seiburailway.jp.png" alt="" loading="lazy"><span>西武铁道</span></div>
             <div class="brand-item"><img src="assets/brand-logos/www.csair.com.png" alt="" loading="lazy"><span>中国南方航空</span></div>
             <div class="brand-item"><img src="assets/brand-logos/www.mi.com.png" alt="" loading="lazy"><span>小米</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/suncheon.go.kr.png" alt="" loading="lazy"><span>顺天市</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/discoverhongkong.com.png" alt="" loading="lazy"><span>香港旅游发展局</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/fukuokatower.co.jp.png" alt="" loading="lazy"><span>福冈塔</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/kitte.jp.png" alt="" loading="lazy"><span>KITTE博多</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/canalcity.co.jp.png" alt="" loading="lazy"><span>博多运河城</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/rohto.co.jp.png" alt="" loading="lazy"><span>乐敦制药</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/lululun.com.png" alt="" loading="lazy"><span>LuLuLun</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/zeria.co.jp.png" alt="" loading="lazy"><span>ZERIA新药</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/branden.shop.png" alt="" loading="lazy"><span>BRANDEN</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/official-breather.com.png" alt="" loading="lazy"><span>JT BREATHER</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/ktmmobile.com.png" alt="" loading="lazy"><span>KT M Mobile</span></div>
           </div>
         </div>
         <div class="stats-grid" aria-label="频道成果">
@@ -1350,6 +1426,14 @@
             <h3>品牌合作</h3>
             <p>为旅游、支付、数码设备、平台及旅游机构制作合作内容。</p>
           </article>
+        </div>
+        <div class="sub-channel">
+          <div>
+            <p class="sub-channel-label">SUB CHANNEL</p>
+            <h3>Nana &amp; Daero<span>@nana._.daero</span></h3>
+            <p>记录新婚日常与情侣搞笑内容的副账号。有时会与主账号联合发布，播放量最高的《当老公惹我烦的时候》也是两个账号共同制作的内容。</p>
+          </div>
+          <a class="button secondary" href="https://www.instagram.com/nana._.daero/" target="_blank" rel="noreferrer">查看副账号</a>
         </div>
       </section>
 
@@ -1571,7 +1655,7 @@
             <div class="performance-meta">
               <span>分享 72.9万</span><span>收藏 9.3万</span><span>评论 4,066</span><span>转发 1.7万</span>
             </div>
-            <p>与副账号联合创作的旅行短视频，展现了高分享量和广泛的大众传播力。</p>
+            <p>与副账号 Nana &amp; Daero 联合发布的夫妻短视频，展现了高分享量和广泛的大众传播力。</p>
             <div class="performance-actions">
               <a class="button secondary" href="https://www.instagram.com/reel/DaiNxsVzTGv/" target="_blank" rel="noreferrer">查看作品</a>
             </div>

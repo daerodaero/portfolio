@@ -1225,6 +1225,70 @@
       .contact-panel .copy-email { font-size: 16px; }
     }
   </style>
+  <style>
+    /* ----- v8: 로고 준비 전 브랜드 이니셜 ----- */
+    .brand-initial {
+      width: 18px; height: 18px; flex: 0 0 18px;
+      display: grid; place-items: center;
+      border-radius: 5px;
+      background: var(--ink); color: #fff;
+      font-size: 10px; font-weight: 800; line-height: 1;
+    }
+    @media (max-width: 560px) { .brand-initial { width: 16px; height: 16px; flex-basis: 16px; font-size: 9px; } }
+
+    /* ----- v8: 부계정 소개 ----- */
+    .sub-channel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px 40px;
+      margin-top: clamp(40px, 5vw, 64px);
+      padding-top: 24px;
+      border-top: 2px solid var(--ink);
+    }
+    .sub-channel-label { margin-bottom: 10px; color: var(--terra); font-size: 12px; font-weight: 700; letter-spacing: 0.2em; }
+    .sub-channel h3 { margin-bottom: 8px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; letter-spacing: -0.03em; }
+    .sub-channel h3 span { margin-left: 8px; color: var(--muted); font-size: 0.62em; font-weight: 600; letter-spacing: 0; }
+    .sub-channel p:not(.sub-channel-label) { max-width: 46em; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .sub-channel .button { min-height: 48px; }
+    .sub-channel .button::after { content: "↗"; font-size: 14px; }
+    @media (max-width: 560px) {
+      .sub-channel { grid-template-columns: 1fr; }
+      .sub-channel h3 span { display: block; margin: 4px 0 0; font-size: 14px; }
+      .sub-channel .button { width: 100%; }
+    }
+  </style>
+  <style>
+    /* ----- v8: 메뉴의 AI 포트폴리오 버튼 ----- */
+    @media (max-width: 380px) { .nav-links .nav-link { padding-left: 5px; padding-right: 5px; } .nav-links .nav-ai { padding: 4px 7px; } }
+    @media (max-width: 350px) { .nav-links .nav-link { padding-left: 3px; padding-right: 3px; font-size: 11.5px; }
+      html[lang="en"] .nav-links .nav-link, html[lang="ja"] .nav-links .nav-link { padding-left: 2px; padding-right: 2px; font-size: 10.5px; letter-spacing: -0.03em; }
+      .nav-links .nav-ai { margin-left: 0; padding: 3px 6px; font-size: 11px; } }
+    .nav-ai {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-left: 6px; padding: 7px 14px;
+      border: 1.5px solid var(--terra); border-radius: 999px;
+      color: var(--terra); font-size: 14px; font-weight: 700; white-space: nowrap;
+      transition: background 200ms ease, color 200ms ease;
+    }
+    .nav-ai::after { content: "↗"; font-size: 0.9em; }
+    .nav-ai:hover { background: var(--terra); color: #fff; }
+    .nav-ai:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+    .nav-ai-short { display: none; }
+    @media (max-width: 560px) {
+      .nav-ai { margin-left: 2px; padding: 4px 9px; font-size: 12px; }
+      .nav-ai-full { display: none; }
+      .nav-ai-short { display: inline; }
+      .nav-links .nav-link { white-space: nowrap; }
+      html[lang="en"] .nav-link { padding: 6px 4px; font-size: 12px; letter-spacing: -0.01em; }
+    }
+  </style>
+  <style>
+    /* ----- v8: 영문 이름 제목은 언어 설정과 상관없이 한 줄 ----- */
+    .hero h1.hero-name-latin { font-size: clamp(56px, 6vw, 88px); letter-spacing: -0.04em; white-space: nowrap; }
+    @media (max-width: 560px) { .hero h1.hero-name-latin { font-size: 48px; } }
+    @media (max-width: 350px) { .hero h1.hero-name-latin { font-size: 42px; } }
+  </style>
   <script>if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -1242,6 +1306,7 @@
           <a class="nav-link" href="#contents">Featured Work</a>
           <a class="nav-link" href="#trust">Follower Trust</a>
           <a class="nav-link" href="#contact">Contact</a>
+          <a class="nav-ai" href="https://daeronana.com/portfolio-ai/" target="_blank" rel="noreferrer" aria-label="AI Portfolio"><span class="nav-ai-full">AI Portfolio</span><span class="nav-ai-short" aria-hidden="true">AI</span></a>
         </div>
         <div class="toolbar">
           <div class="segmented" aria-label="Language selector">
@@ -1258,7 +1323,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div>
           <p class="eyebrow">TRAVEL CREATOR PORTFOLIO</p>
-          <h1 id="hero-title">Daero & Nana</h1>
+          <h1 id="hero-title" class="hero-name-latin">Daero & Nana</h1>
           <p class="hero-copy">A working couple making realistic, high-value travel content</p>
           <p class="hero-subcopy">
             We introduce trips that feel realistic even in a busy everyday life.
@@ -1325,6 +1390,17 @@
             <div class="brand-item"><img src="assets/brand-logos/www.seiburailway.jp.png" alt="" loading="lazy"><span>Seibu Railway</span></div>
             <div class="brand-item"><img src="assets/brand-logos/www.csair.com.png" alt="" loading="lazy"><span>China Southern Airlines</span></div>
             <div class="brand-item"><img src="assets/brand-logos/www.mi.com.png" alt="" loading="lazy"><span>Xiaomi</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/suncheon.go.kr.png" alt="" loading="lazy"><span>Suncheon City</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/discoverhongkong.com.png" alt="" loading="lazy"><span>Hong Kong Tourism Board</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/fukuokatower.co.jp.png" alt="" loading="lazy"><span>Fukuoka Tower</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/kitte.jp.png" alt="" loading="lazy"><span>KITTE Hakata</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/canalcity.co.jp.png" alt="" loading="lazy"><span>Canal City Hakata</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/rohto.co.jp.png" alt="" loading="lazy"><span>Rohto Pharmaceutical</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/lululun.com.png" alt="" loading="lazy"><span>LuLuLun</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/zeria.co.jp.png" alt="" loading="lazy"><span>Zeria Pharmaceutical</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/branden.shop.png" alt="" loading="lazy"><span>BRANDEN</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/official-breather.com.png" alt="" loading="lazy"><span>JT BREATHER</span></div>
+            <div class="brand-item"><img src="assets/brand-logos/ktmmobile.com.png" alt="" loading="lazy"><span>KT M Mobile</span></div>
           </div>
         </div>
         <div class="stats-grid" aria-label="Channel performance">
@@ -1354,6 +1430,14 @@
             <h3>Brand Collaboration</h3>
             <p>We create content for travel, payment, device, platform, and tourism-board campaigns.</p>
           </article>
+        </div>
+        <div class="sub-channel">
+          <div>
+            <p class="sub-channel-label">SUB CHANNEL</p>
+            <h3>Nana &amp; Daero<span>@nana._.daero</span></h3>
+            <p>Our second account for newlywed daily life and couple memes. We sometimes co-post with the main account. Our most-viewed reel, “When My Husband Annoys Me,” was made together by both accounts.</p>
+          </div>
+          <a class="button secondary" href="https://www.instagram.com/nana._.daero/" target="_blank" rel="noreferrer">View Sub Account</a>
         </div>
       </section>
 
@@ -1579,7 +1663,7 @@
             <div class="performance-meta">
               <span>Shares 729K</span><span>Saves 93K</span><span>Comments 4,066</span><span>Reposts 17K</span>
             </div>
-            <p>A secondary-account collaboration content case that showed high shareability and broad public reach.</p>
+            <p>A couple short-form video co-posted with our secondary account, Nana &amp; Daero, showing high shareability and broad public reach.</p>
             <div class="performance-actions">
               <a class="button secondary" href="https://www.instagram.com/reel/DaiNxsVzTGv/" target="_blank" rel="noreferrer">View Content</a>
             </div>
