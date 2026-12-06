@@ -44,7 +44,8 @@ FIX={
 }
 AI_URL='https://daeronana.com/portfolio-ai/'
 AIL={'ko':'AI 포트폴리오','en':'AI Portfolio','ja':'AIポートフォリオ','zh-Hans':'AI 作品集'}
-SIZE=['삼성전자','Aeon','Visa','샤오미','중국남방항공','유니온페이','SK텔레콤','PPIH','돈키호테','캐세이퍼시픽','에어비앤비','트립닷컴','서울특별시','일본 패밀리마트','JCB','GU','DJI','유니버셜 스튜디오 재팬','홍콩관광청','유키지루시 메그밀크','세이부 철도','카카오페이','로토제약','스카이스캐너','나리타공항','KT M모바일','하나투어','Insta360','클룩','티웨이(트리니티항공)','피치항공','마이리얼트립','KITTE 하카타','캐널시티 하카타','제리아신약','Grapestone (도쿄 바나나)','후쿠오카 타워','본도시락','한솥','루루룬','카메노이 호텔','순천시','도쿠시마 관광청','브랜든','JT 브리더']
+SIZE=['삼성전자', 'Visa', '카카오페이', '유니온페이', '홍콩관광청', '돈키호테', 'PPIH', '에어비앤비', '스카이스캐너', '나리타공항', '서울특별시', 'JCB', 'DJI', 'Aeon', '샤오미', '중국남방항공', 'SK텔레콤', '캐세이퍼시픽', '트립닷컴', '일본 패밀리마트', 'GU', '유니버셜 스튜디오 재팬', '유키지루시 메그밀크', '세이부 철도', '로토제약', 'KT M모바일', '하나투어', 'Insta360', '클룩', '티웨이(트리니티항공)', '피치항공', '마이리얼트립', 'KITTE 하카타', '캐널시티 하카타', '제리아신약', 'Grapestone (도쿄 바나나)', '후쿠오카 타워', '본도시락', '한솥', '루루룬', '카메노이 호텔', '순천시', '도쿠시마 관광청', '브랜든', 'JT 브리더']
+TOP_N=13
 def extra(o, lang):
     o,n=re.subn(r'(<a class="nav-link" href="#contact">[^<]*</a>)',lambda m: m.group(1)+f'\n          <a class="nav-ai" href="{AI_URL}" target="_blank" rel="noreferrer" aria-label="{AIL[lang]}"><span class="nav-ai-full">{AIL[lang]}</span><span class="nav-ai-short" aria-hidden="true">AI</span></a>',o); assert n==1
     logos=ns['logos']; i=LI[lang]
@@ -71,6 +72,16 @@ def extra(o, lang):
     assert sorted(SIZE)==sorted(KO)
     body=''.join('\n            '+its[KO.index(n)] for n in SIZE)
     o=o[:m.start()]+'<div class="brand-cloud brand-static">'+body+m.group(2)+o[m.end():]
+    MORE={'ko':('{n}곳 전체 보기','접기'),'en':('See all {n}','Show less'),'ja':('全{n}社を見る','閉じる'),'zh-Hans':('查看全部 {n} 个','收起')}[lang]
+    js=('\n  <script>\n    (() => {\n      const list = document.querySelector(".brand-static"); if (!list) return;\n'
+        '      const n = list.children.length, more = "'+MORE[0]+'".replace("{n}", n), less = "'+MORE[1]+'";\n'
+        '      list.classList.add("is-collapsed");\n'
+        '      const btn = document.createElement("button");\n'
+        '      btn.type = "button"; btn.className = "brand-more"; btn.setAttribute("aria-expanded", "false"); btn.textContent = more;\n'
+        '      btn.addEventListener("click", () => { const c = list.classList.toggle("is-collapsed"); btn.setAttribute("aria-expanded", String(!c)); btn.textContent = c ? more : less; });\n'
+        '      list.after(btn);\n    })();\n  </script>\n')
+    assert o.count('</body>')==1
+    o=o.replace('</body>',js+'</body>')
     for pat,rep in FIX[lang]:
         o,n=re.subn(pat,rep,o); assert n==1,(lang,pat[:30])
     return o

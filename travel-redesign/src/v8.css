@@ -76,3 +76,14 @@
       .brand-static .brand-item img.logo-wide { width: 26px; }
     }
   </style>
+  <style>
+    /* ----- v8: 모바일은 주요 브랜드 13곳만 먼저, 버튼으로 전체 펼치기 ----- */
+    .brand-more { display: none; }
+    @media (max-width: 560px) {
+      .brand-static.is-collapsed .brand-item:nth-child(n+14) { display: none; }
+      .brand-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 8px 14px; border: 1px solid rgba(60, 42, 26, 0.25); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+      .brand-more::after { content: "↓"; font-size: 12px; }
+      .brand-more[aria-expanded="true"]::after { content: "↑"; }
+      .brand-more:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+    }
+  </style>

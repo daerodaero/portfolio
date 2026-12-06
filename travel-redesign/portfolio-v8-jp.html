@@ -1302,6 +1302,17 @@
       .brand-static .brand-item img.logo-wide { width: 26px; }
     }
   </style>
+  <style>
+    /* ----- v8: 모바일은 주요 브랜드 13곳만 먼저, 버튼으로 전체 펼치기 ----- */
+    .brand-more { display: none; }
+    @media (max-width: 560px) {
+      .brand-static.is-collapsed .brand-item:nth-child(n+14) { display: none; }
+      .brand-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 8px 14px; border: 1px solid rgba(60, 42, 26, 0.25); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+      .brand-more::after { content: "↓"; font-size: 12px; }
+      .brand-more[aria-expanded="true"]::after { content: "↑"; }
+      .brand-more:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+    }
+  </style>
   <script>if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -1370,30 +1381,30 @@
           <p class="partner-list-title">主な協業ブランド</p>
           <div class="brand-cloud brand-static">
             <div class="brand-item"><img src="../assets/brand-logos/samsung.com.png" alt="" loading="lazy"><span>Samsung Electronics</span></div>
-            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/AEON_logo.svg" alt="" loading="lazy"><span>Aeon</span></div>
             <div class="brand-item"><img src="../assets/brand-logos/visa.com.png" alt="" loading="lazy"><span>Visa</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/www.mi.com.png" alt="" loading="lazy"><span>シャオミ</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/www.csair.com.png" alt="" loading="lazy"><span>中国南方航空</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/unionpayintl.com.png" alt="" loading="lazy"><span>UnionPay</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/sk-telecom-logo.png" alt="" loading="lazy"><span>SK Telecom</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/ppih.co.jp.png" alt="" loading="lazy"><span>PPIH</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/donki.com.png" alt="" loading="lazy"><span>ドン・キホーテ</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/cathaypacific.com.png" alt="" loading="lazy"><span>Cathay Pacific</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/airbnb.com.png" alt="" loading="lazy"><span>Airbnb</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/trip.com.png" alt="" loading="lazy"><span>Trip.com</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/seoul-logo.png" alt="ソウル特別市ロゴ" loading="lazy"><span>ソウル特別市</span></div>
-            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/familymart-logo.png" alt="" loading="lazy"><span>日本ファミリーマート</span></div>
-            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/JCB_logo.svg" alt="" loading="lazy"><span>JCB</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/gu-global.com.png" alt="" loading="lazy"><span>GU</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/dji.com.png" alt="" loading="lazy"><span>DJI</span></div>
-            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/USJLogo2024.png" alt="" loading="lazy"><span>ユニバーサル・スタジオ・ジャパン</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/discoverhongkong.com.png" alt="" loading="lazy"><span>香港政府観光局</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/meg-snow.com.png" alt="" loading="lazy"><span>雪印メグミルク</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/www.seiburailway.jp.png" alt="" loading="lazy"><span>西武鉄道</span></div>
             <div class="brand-item"><img src="../assets/brand-logos/kakaopay-icon.svg" alt="" loading="lazy"><span>KakaoPay</span></div>
-            <div class="brand-item"><img src="../assets/brand-logos/rohto.co.jp.png" alt="" loading="lazy"><span>ロート製薬</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/unionpayintl.com.png" alt="" loading="lazy"><span>UnionPay</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/discoverhongkong.com.png" alt="" loading="lazy"><span>香港政府観光局</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/donki.com.png" alt="" loading="lazy"><span>ドン・キホーテ</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/ppih.co.jp.png" alt="" loading="lazy"><span>PPIH</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/airbnb.com.png" alt="" loading="lazy"><span>Airbnb</span></div>
             <div class="brand-item"><img src="../assets/brand-logos/skyscanner.com.png" alt="" loading="lazy"><span>Skyscanner</span></div>
             <div class="brand-item"><img src="../assets/brand-logos/www.narita-airport.jp.png" alt="" loading="lazy"><span>成田国際空港</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/seoul-logo.png" alt="ソウル特別市ロゴ" loading="lazy"><span>ソウル特別市</span></div>
+            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/JCB_logo.svg" alt="" loading="lazy"><span>JCB</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/dji.com.png" alt="" loading="lazy"><span>DJI</span></div>
+            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/AEON_logo.svg" alt="" loading="lazy"><span>Aeon</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/www.mi.com.png" alt="" loading="lazy"><span>シャオミ</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/www.csair.com.png" alt="" loading="lazy"><span>中国南方航空</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/sk-telecom-logo.png" alt="" loading="lazy"><span>SK Telecom</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/cathaypacific.com.png" alt="" loading="lazy"><span>Cathay Pacific</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/trip.com.png" alt="" loading="lazy"><span>Trip.com</span></div>
+            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/familymart-logo.png" alt="" loading="lazy"><span>日本ファミリーマート</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/gu-global.com.png" alt="" loading="lazy"><span>GU</span></div>
+            <div class="brand-item"><img class="logo-wide" src="../assets/brand-logos/USJLogo2024.png" alt="" loading="lazy"><span>ユニバーサル・スタジオ・ジャパン</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/meg-snow.com.png" alt="" loading="lazy"><span>雪印メグミルク</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/www.seiburailway.jp.png" alt="" loading="lazy"><span>西武鉄道</span></div>
+            <div class="brand-item"><img src="../assets/brand-logos/rohto.co.jp.png" alt="" loading="lazy"><span>ロート製薬</span></div>
             <div class="brand-item"><img src="../assets/brand-logos/ktmmobile.com.png" alt="" loading="lazy"><span>KT Mモバイル</span></div>
             <div class="brand-item"><img src="../assets/brand-logos/hanatour.com.png" alt="" loading="lazy"><span>Hanatour</span></div>
             <div class="brand-item"><img src="../assets/brand-logos/insta360.com.png" alt="" loading="lazy"><span>Insta360</span></div>
@@ -2008,6 +2019,18 @@
         c.el.textContent = format(c, 0);
         countObserver.observe(c.el);
       });
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const list = document.querySelector(".brand-static"); if (!list) return;
+      const n = list.children.length, more = "全{n}社を見る".replace("{n}", n), less = "閉じる";
+      list.classList.add("is-collapsed");
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "brand-more"; btn.setAttribute("aria-expanded", "false"); btn.textContent = more;
+      btn.addEventListener("click", () => { const c = list.classList.toggle("is-collapsed"); btn.setAttribute("aria-expanded", String(!c)); btn.textContent = c ? more : less; });
+      list.after(btn);
     })();
   </script>
 </body>
