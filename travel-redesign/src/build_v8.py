@@ -42,7 +42,10 @@ FIX={
  'zh-Hans':[(r'与副账号联合创作的旅行短视频，展现了高分享量和广泛的大众传播力。',
         '与副账号 Nana &amp; Daero 联合发布的夫妻短视频，展现了高分享量和广泛的大众传播力。')],
 }
+AI_URL='https://daeronana.com/portfolio-ai/'
+AIL={'ko':'AI 포트폴리오','en':'AI Portfolio','ja':'AIポートフォリオ','zh-Hans':'AI 作品集'}
 def extra(o, lang):
+    o,n=re.subn(r'(<a class="nav-link" href="#contact">[^<]*</a>)',lambda m: m.group(1)+f'\n          <a class="nav-ai" href="{AI_URL}" target="_blank" rel="noreferrer" aria-label="{AIL[lang]}"><span class="nav-ai-full">{AIL[lang]}</span><span class="nav-ai-short" aria-hidden="true">AI</span></a>',o); assert n==1
     logos=ns['logos']; i=LI[lang]
     items=[]
     for row in NEW:
@@ -57,6 +60,8 @@ def extra(o, lang):
            f'          <a class="button secondary" href="https://www.instagram.com/nana._.daero/" target="_blank" rel="noreferrer">{btn}</a>\n        </div>')
     m=re.search(r'(<section id="about".*?<div class="intro-grid">.*?</div>\n)(\s*</section>)',o,re.S); assert m
     o=o[:m.end(1)].rstrip('\n')+block+'\n'+o[m.start(2):]
+    if lang in ('en','zh-Hans'):
+        o,n=re.subn(r'<h1 id="hero-title">',r'<h1 id="hero-title" class="hero-name-latin">',o); assert n==1
     for pat,rep in FIX[lang]:
         o,n=re.subn(pat,rep,o); assert n==1,(lang,pat[:30])
     return o

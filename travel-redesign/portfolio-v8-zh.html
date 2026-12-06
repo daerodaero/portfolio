@@ -1258,6 +1258,37 @@
       .sub-channel .button { width: 100%; }
     }
   </style>
+  <style>
+    /* ----- v8: 메뉴의 AI 포트폴리오 버튼 ----- */
+    @media (max-width: 380px) { .nav-links .nav-link { padding-left: 5px; padding-right: 5px; } .nav-links .nav-ai { padding: 4px 7px; } }
+    @media (max-width: 350px) { .nav-links .nav-link { padding-left: 3px; padding-right: 3px; font-size: 11.5px; }
+      html[lang="en"] .nav-links .nav-link, html[lang="ja"] .nav-links .nav-link { padding-left: 2px; padding-right: 2px; font-size: 10.5px; letter-spacing: -0.03em; }
+      .nav-links .nav-ai { margin-left: 0; padding: 3px 6px; font-size: 11px; } }
+    .nav-ai {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-left: 6px; padding: 7px 14px;
+      border: 1.5px solid var(--terra); border-radius: 999px;
+      color: var(--terra); font-size: 14px; font-weight: 700; white-space: nowrap;
+      transition: background 200ms ease, color 200ms ease;
+    }
+    .nav-ai::after { content: "↗"; font-size: 0.9em; }
+    .nav-ai:hover { background: var(--terra); color: #fff; }
+    .nav-ai:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+    .nav-ai-short { display: none; }
+    @media (max-width: 560px) {
+      .nav-ai { margin-left: 2px; padding: 4px 9px; font-size: 12px; }
+      .nav-ai-full { display: none; }
+      .nav-ai-short { display: inline; }
+      .nav-links .nav-link { white-space: nowrap; }
+      html[lang="en"] .nav-link { padding: 6px 4px; font-size: 12px; letter-spacing: -0.01em; }
+    }
+  </style>
+  <style>
+    /* ----- v8: 영문 이름 제목은 언어 설정과 상관없이 한 줄 ----- */
+    .hero h1.hero-name-latin { font-size: clamp(56px, 6vw, 88px); letter-spacing: -0.04em; white-space: nowrap; }
+    @media (max-width: 560px) { .hero h1.hero-name-latin { font-size: 48px; } }
+    @media (max-width: 350px) { .hero h1.hero-name-latin { font-size: 42px; } }
+  </style>
   <script>if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -1275,6 +1306,7 @@
           <a class="nav-link" href="#contents">代表作品</a>
           <a class="nav-link" href="#trust">粉丝反馈</a>
           <a class="nav-link" href="#contact">合作联系</a>
+          <a class="nav-ai" href="https://daeronana.com/portfolio-ai/" target="_blank" rel="noreferrer" aria-label="AI 作品集"><span class="nav-ai-full">AI 作品集</span><span class="nav-ai-short" aria-hidden="true">AI</span></a>
         </div>
         <div class="toolbar">
           <div class="segmented" aria-label="语言选择">
@@ -1291,7 +1323,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div>
           <p class="eyebrow">旅行创作者作品集</p>
-          <h1 id="hero-title">Daero & Nana</h1>
+          <h1 id="hero-title" class="hero-name-latin">Daero & Nana</h1>
           <p class="hero-copy">利用有限假期，探索值得的旅行体验</p>
           <p class="hero-subcopy">
             我们分享忙碌生活中也能实现的旅行。以合理的预算、温暖的视角和让人想跟着出发的夫妻旅行内容，自然传递目的地与品牌的故事。
